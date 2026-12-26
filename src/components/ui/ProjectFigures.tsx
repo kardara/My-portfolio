@@ -12,9 +12,9 @@ const stages: Localized[] = [
 ];
 
 const flowLabel: Localized = {
-  en: "How one course registration gets approved",
-  fr: "Comment une inscription aux cours est validée",
-  ar: "كيف يُعتمد تسجيل واحد في المقررات",
+  en: "AUCA IMS: how one course registration gets approved",
+  fr: "AUCA IMS : comment une inscription aux cours est validée",
+  ar: "نظام AUCA IMS: كيف يُعتمد تسجيل واحد في المقررات",
 };
 
 /** The five validation stages of a registration in AUCA IMS. */
@@ -27,13 +27,13 @@ export const RegistrationFlow: React.FC = () => {
 
   return (
     <figure ref={ref}>
-      <figcaption className="mb-5 text-base text-muted">{tr(flowLabel)}</figcaption>
+      <figcaption className="mb-5 text-lg font-semibold text-heading">{tr(flowLabel)}</figcaption>
       <ol className="relative grid gap-4 sm:grid-cols-5 sm:gap-0">
         {/* the line runs through the markers: down on phones, across from sm */}
         <span aria-hidden="true" className="absolute start-[5px] top-3 bottom-3 w-0.5 bg-line sm:start-0 sm:end-[calc(20%-0.75rem)] sm:bottom-auto sm:top-[5px] sm:h-0.5 sm:w-auto" />
         <motion.span
           aria-hidden="true"
-          className="absolute end-[calc(20%-0.75rem)] start-0 top-[5px] hidden h-0.5 bg-accent sm:block"
+          className="absolute end-[calc(20%-0.75rem)] start-0 top-[5px] hidden h-0.5 bg-success sm:block"
           style={{ originX: language === "ar" ? 1 : 0 }}
           initial={false}
           animate={{ scaleX: on ? 1 : 0 }}
@@ -41,7 +41,7 @@ export const RegistrationFlow: React.FC = () => {
         />
         {stages.map((s) => (
           <li key={s.en} className="relative flex items-center gap-4 font-semibold text-heading sm:block">
-            <span aria-hidden="true" className="block h-3 w-3 shrink-0 bg-accent sm:mb-3" />
+            <span aria-hidden="true" className="block h-3 w-3 shrink-0 rounded-full bg-success sm:mb-3" />
             {tr(s)}
           </li>
         ))}
@@ -70,26 +70,26 @@ const sos = {
 /** The two-way Bluetooth exchange in SafeRide SOS, which has no screenshot. */
 export const SosFigure: React.FC = () => {
   const { tr } = useLanguage();
-  const device = "flex flex-col gap-3 border border-line bg-surface p-5";
+  const device = "flex flex-col gap-3 rounded border border-line bg-surface p-5";
   return (
     <figure className="grid h-full items-center gap-5 bg-panel p-5 sm:grid-cols-[1fr_auto_1fr] sm:p-8">
       <div className={device}>
-        <Cpu size={28} className="text-accent" aria-hidden="true" />
+        <Cpu size={28} className="text-success" aria-hidden="true" />
         <p className="font-bold text-heading">{tr(sos.board)}</p>
         <p className="text-base text-muted">{tr(sos.boardText)}</p>
       </div>
       <div className="flex flex-col gap-4 text-sm text-ink sm:w-36">
         <p>
-          <ArrowRight className="mb-1 rotate-90 text-accent sm:rotate-0 sm:rtl:rotate-180" aria-hidden="true" />
+          <ArrowRight className="mb-1 rotate-90 text-success sm:rotate-0 sm:rtl:rotate-180" aria-hidden="true" />
           {tr(sos.out)}
         </p>
         <p>
-          <ArrowLeft className="mb-1 rotate-90 text-accent sm:rotate-0 sm:rtl:rotate-180" aria-hidden="true" />
+          <ArrowLeft className="mb-1 rotate-90 text-success sm:rotate-0 sm:rtl:rotate-180" aria-hidden="true" />
           {tr(sos.back)}
         </p>
       </div>
       <div className={device}>
-        <Smartphone size={28} className="text-accent" aria-hidden="true" />
+        <Smartphone size={28} className="text-success" aria-hidden="true" />
         <p className="font-bold text-heading">{tr(sos.phone)}</p>
         <p className="text-base text-muted">{tr(sos.phoneText)}</p>
       </div>

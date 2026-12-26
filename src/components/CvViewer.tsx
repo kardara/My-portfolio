@@ -71,7 +71,7 @@ const CvViewer: React.FC = () => {
   return (
     <Modal open={open} onClose={close} label={tr(ui.title)} className="h-[100dvh] w-full sm:h-[94dvh] sm:w-[min(58rem,calc(100vw-3rem))]">
       <div className="flex h-full flex-col">
-        <div className="flex items-center gap-1 border-b border-line px-2 py-1.5">
+        <div className="flex items-center gap-1 border-b border-line bg-panel px-2 py-1.5">
           <h2 className="min-w-0 flex-1 truncate ps-3 text-lg tracking-normal sm:ps-4">{tr(ui.title)}</h2>
           <span className="px-3 text-base tabular-nums text-muted" aria-live="polite">
             <span className="max-sm:sr-only">{tr(ui.page)} </span>

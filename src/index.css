@@ -2,52 +2,92 @@
 @tailwind components;
 @tailwind utilities;
 
-/* The one accent is the crimson of the portrait's studio backdrop. */
+/* The three palettes follow GitHub's light, dark and dimmed themes. */
 :root {
-  --surface: #f6f6f7;
-  --panel: #ffffff;
-  --line: #d8d8dd;
-  --ink: #2b2b31;
-  --muted: #5d5d67;
-  --heading: #0f0f12;
-  --accent: #b00a32; /* text, links, markers */
-  --fill: #b00a32; /* behind white text */
+  --surface: #ffffff;
+  --panel: #f6f8fa;
+  --line: #d1d9e0;
+  --ink: #1f2328;
+  --heading: #1f2328;
+  --muted: #59636e;
+  --accent: #0969da; /* links */
+  --fill: #1f883d; /* primary button */
+  --success: #1a7f37;
+  --done: #8250df;
+  --warm: #bc4c00;
+  /* contribution squares, from none to most */
+  --c0: #eff2f5;
+  --c1: #aceebb;
+  --c2: #4ac26b;
+  --c3: #2da44e;
+  --c4: #116329;
 
-  /* page margin; also caps the content at 78rem on wide screens */
-  --gutter: max(1.25rem, calc((100vw - 78rem) / 2));
+  --code-key: #cf222e;
+  --code-name: #0550ae;
+  --code-string: #0a3069;
 
-  /* robot version of the portrait (cyborgScene) */
-  --scan-line: #9cc4ff;
-  --scan-grid: #5f7396;
-  --scan-eye: #ff3d62;
+  /* page margin; also caps the content at 80rem on wide screens */
+  --gutter: max(clamp(1.125rem, 3.5vw, 3.5rem), calc((100vw - 80rem) / 2));
 }
 
 .dark {
-  --surface: #0f0e10;
-  --panel: #19181b;
-  --line: #312f35;
-  --ink: #cfcdd4;
-  --muted: #9a97a3;
-  --heading: #f6f5f8;
-  --accent: #ff5f7e;
-  --fill: #c20e3a;
+  --surface: #0d1117;
+  --panel: #151b23;
+  --line: #3d444d;
+  --ink: #f0f6fc;
+  --heading: #f0f6fc;
+  --muted: #9198a1;
+  --accent: #4493f8;
+  --fill: #238636;
+  --success: #3fb950;
+  --done: #ab7df8;
+  --warm: #db6d28;
+  --code-key: #ff7b72;
+  --code-name: #79c0ff;
+  --code-string: #a5d6ff;
+  --c0: #151b23;
+  --c1: #033a16;
+  --c2: #196c2e;
+  --c3: #2ea043;
+  --c4: #56d364;
+}
+
+.dark.dimmed {
+  --surface: #212830;
+  --panel: #262c36;
+  --ink: #d1d7e0;
+  --heading: #e2e7ee;
+  --muted: #a0a7b0;
+  --accent: #6cb0ff;
+  --fill: #347d39;
+  --success: #57ab5a;
+  --done: #b083f0;
+  --warm: #e0823d;
+  --c0: #2a313c;
+  --c1: #1b4721;
+  --c2: #2b6a30;
+  --c3: #46954a;
+  --c4: #6bc46d;
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
     -webkit-font-smoothing: antialiased;
     color-scheme: light;
   }
   html.dark {
     color-scheme: dark;
   }
+  /* everything is sized in rem, so this scales the whole page up */
+  @media (min-width: 1024px) {
+    html {
+      font-size: 112.5%;
+    }
+  }
 
   body {
     @apply bg-surface font-sans text-ink;
-    font-size: 1.0625rem;
-    line-height: 1.6;
+    line-height: 1.55;
     overflow-x: clip;
   }
 
@@ -56,29 +96,24 @@
   h3 {
     @apply text-heading;
     font-weight: 700;
-    line-height: 1.1;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
     text-wrap: balance;
-  }
-  h1,
-  h2 {
-    font-stretch: 112%;
-    letter-spacing: -0.03em;
   }
 
   /* Negative tracking breaks Arabic joins, and its marks need more line height. */
   [dir="rtl"] :is(h1, h2, h3) {
     letter-spacing: 0;
-    line-height: 1.35;
+    line-height: 1.4;
   }
 
   :focus-visible {
     outline: 2px solid var(--accent);
-    outline-offset: 3px;
+    outline-offset: 2px;
   }
 
   ::selection {
-    background: var(--fill);
-    color: #fff;
+    background: color-mix(in srgb, var(--accent) 35%, transparent);
   }
 }
 
@@ -88,54 +123,76 @@
   }
 
   .section {
-    @apply wrap border-t border-line py-20 sm:py-28;
+    @apply wrap py-20 sm:py-28;
+  }
+
+  .box {
+    @apply overflow-hidden rounded border border-line bg-surface;
+  }
+  .box-head {
+    @apply flex items-center gap-2.5 border-b border-line bg-panel px-4 py-3 text-sm;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-line px-2.5 py-0.5 text-xs font-medium text-muted;
   }
 
   .btn {
-    @apply inline-flex min-h-[3rem] items-center justify-center gap-2.5 px-6 font-semibold transition-colors duration-200;
+    @apply inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded border px-5 font-semibold transition duration-200 active:scale-[0.97];
   }
   .btn-fill {
-    @apply btn bg-fill text-white hover:bg-heading hover:text-surface;
+    @apply btn border-black/15 bg-fill text-white hover:brightness-110;
   }
   .btn-line {
-    @apply btn border border-line text-heading hover:border-heading;
+    @apply btn border-line bg-panel text-heading hover:border-muted;
   }
 
   .icon-btn {
-    @apply grid h-11 w-11 shrink-0 place-items-center text-muted transition-colors duration-200 hover:text-heading;
+    @apply grid h-11 w-11 shrink-0 place-items-center rounded text-muted transition-colors duration-200 hover:bg-panel hover:text-heading;
   }
 
   .link {
-    @apply font-semibold text-heading underline decoration-line decoration-2 underline-offset-4 transition-colors duration-200 hover:text-accent hover:decoration-accent;
+    @apply font-semibold text-accent underline-offset-4 hover:underline;
   }
 
   .field {
-    @apply w-full border border-line bg-panel px-4 py-3 text-heading placeholder:text-muted focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent;
+    @apply w-full rounded border border-line bg-surface px-3 py-2.5 text-heading placeholder:text-muted focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent;
   }
 
   dialog {
-    @apply m-auto border border-line bg-surface p-0 text-ink;
+    @apply m-auto rounded-lg border border-line bg-surface p-0 text-ink;
     max-width: none;
     max-height: none;
+    overflow: hidden;
   }
   dialog::backdrop {
-    background: rgb(8 7 9 / 0.72);
+    background: rgb(1 4 9 / 0.6);
+    backdrop-filter: blur(3px);
   }
   dialog[open] {
-    animation: dialogIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: dialogIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
   @keyframes dialogIn {
     from {
       opacity: 0;
-      transform: translateY(16px);
+      transform: translateY(24px) scale(0.97);
     }
   }
 }
 
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* The new theme is revealed as a growing circle (see ThemeContext). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   *,
   *::before,
   *::after {

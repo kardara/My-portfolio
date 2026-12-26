@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { MotionConfig } from "framer-motion";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { LanguageProvider, useLanguage } from "./contexts/LanguageContext";
@@ -12,19 +13,22 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import CommandPalette from "./components/CommandPalette";
 import CvViewer from "./components/CvViewer";
+import { startSmoothScroll } from "./lib/scroll";
 
 const skip = { en: "Skip to content", fr: "Aller au contenu", ar: "انتقل إلى المحتوى" };
 
 const SkipLink = () => {
   const { tr } = useLanguage();
   return (
-    <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-[60] focus:bg-fill focus:px-4 focus:py-3 focus:text-white">
+    <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-[60] focus:rounded focus:bg-fill focus:px-4 focus:py-3 focus:text-white">
       {tr(skip)}
     </a>
   );
 };
 
-const App = () => (
+const App = () => {
+  useEffect(startSmoothScroll, []);
+  return (
   <MotionConfig reducedMotion="user">
     <ThemeProvider>
       <LanguageProvider>
@@ -45,6 +49,7 @@ const App = () => (
       </LanguageProvider>
     </ThemeProvider>
   </MotionConfig>
-);
+  );
+};
 
 export default App;

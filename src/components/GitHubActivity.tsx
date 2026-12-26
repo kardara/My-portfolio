@@ -97,17 +97,17 @@ const GitHubActivity: React.FC = () => {
 
   return (
     <div>
-      <div className="mb-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-        <h3 className="text-2xl sm:text-3xl">{tr(ui.title)}</h3>
+      <div className="mb-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <h3 className="text-2xl">{tr(ui.title)}</h3>
         <a href={profile.github} target="_blank" rel="noopener noreferrer" className="link">
           {tr(ui.profile)}
         </a>
       </div>
 
       {failed ? (
-        <p className="border-t border-line pt-5 text-muted">{tr(ui.error)}</p>
+        <p className="box p-6 text-muted">{tr(ui.error)}</p>
       ) : (
-        <div className="grid gap-x-12 gap-y-10 border-t border-line pt-6 lg:grid-cols-12">
+        <div className="box grid gap-x-12 gap-y-8 p-6 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="text-lg">
               <span className="font-bold text-heading">{data ? data.publicRepos : "…"}</span> {tr(ui.repos)}
@@ -143,7 +143,7 @@ const GitHubActivity: React.FC = () => {
           {/* the chart is drawn for white pages; inverting it (and turning the hue back) suits the dark theme */}
           <div className="overflow-x-auto lg:col-span-12" dir="ltr">
             <img
-              src={`https://ghchart.rshah.org/b00a32/${profile.handle}`}
+              src={`https://ghchart.rshah.org/216e39/${profile.handle}`}
               alt={tr(ui.contributions)}
               loading="lazy"
               width={663}
