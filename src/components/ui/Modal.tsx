@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from "react";
+import { lockScroll } from "../../lib/scroll";
 
 type Props = {
   open: boolean;
@@ -17,10 +18,10 @@ const Modal: React.FC<Props> = ({ open, onClose, label, className = "", children
     const dialog = ref.current;
     if (!dialog || !open) return;
     if (!dialog.open) dialog.showModal();
-    document.documentElement.style.overflow = "hidden";
+    const unlock = lockScroll();
     return () => {
-      document.documentElement.style.overflow = "";
       dialog.close();
+      unlock();
     };
   }, [open]);
 
@@ -28,6 +29,7 @@ const Modal: React.FC<Props> = ({ open, onClose, label, className = "", children
     <dialog
       ref={ref}
       aria-label={label}
+      data-lenis-prevent
       className={className}
       onCancel={(e) => {
         e.preventDefault();

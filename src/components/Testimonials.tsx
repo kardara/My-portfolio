@@ -1,4 +1,5 @@
 import React from "react";
+import { CommentDiscussionIcon } from "@primer/octicons-react";
 import { useLanguage } from "../contexts/LanguageContext";
 import { testimonials } from "../data/testimonials";
 import SectionHeading from "./ui/SectionHeading";
@@ -18,8 +19,8 @@ const Testimonials: React.FC = () => {
   if (testimonials.length === 0) return null;
 
   return (
-    <section id="testimonials" className="section">
-      <SectionHeading title={tr(ui.title)}>{tr(ui.subtitle)}</SectionHeading>
+    <section id="testimonials" className="section border-t border-line">
+      <SectionHeading title={tr(ui.title)} icon={CommentDiscussionIcon}>{tr(ui.subtitle)}</SectionHeading>
       <div className="grid gap-12 md:grid-cols-2">
         {testimonials.map((t) => (
           <figure key={t.name} className="border-t border-line pt-6">

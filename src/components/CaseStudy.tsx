@@ -51,7 +51,7 @@ const CaseStudy: React.FC<{ project: Project | null; onClose: () => void; onStep
     <Modal open={!!project} onClose={onClose} label={project?.title ?? ""} className="h-[100dvh] w-full sm:h-fit sm:w-[min(60rem,calc(100vw-3rem))]">
       {project && (
         <div className="flex h-full flex-col sm:max-h-[92dvh]">
-          <div className="flex items-center justify-end border-b border-line px-2">
+          <div className="flex items-center justify-end border-b border-line bg-panel px-2 py-1">
             <p className="me-auto truncate ps-3 text-base text-muted sm:ps-8">
               {tr(project.context)}{language === "ar" ? "، " : ", "}{project.year}
             </p>
@@ -67,7 +67,7 @@ const CaseStudy: React.FC<{ project: Project | null; onClose: () => void; onStep
           </div>
 
           <div ref={scroller} className="flex-1 overflow-y-auto overscroll-contain px-5 py-8 sm:px-10 sm:py-10">
-            <h2 className="text-3xl sm:text-5xl">{project.title}</h2>
+            <h2 className="text-3xl font-extrabold [font-stretch:112%] sm:text-5xl">{project.title}</h2>
             <p className="mt-5 max-w-2xl text-lg">{tr(project.summary)}</p>
 
             {(project.demo || project.github || project.isPrivate) && (
@@ -87,10 +87,10 @@ const CaseStudy: React.FC<{ project: Project | null; onClose: () => void; onStep
             )}
 
             {project.image && (
-              <img src={project.image} alt="" className="mt-10 w-full border border-line" />
+              <img src={project.image} alt="" className="mt-10 w-full rounded border border-line" />
             )}
             {project.id === "safe-ride" && (
-              <div className="mt-10 border border-line">
+              <div className="box mt-10">
                 <SosFigure />
               </div>
             )}

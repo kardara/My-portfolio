@@ -1,9 +1,31 @@
 import React from "react";
+import { motion } from "framer-motion";
+import type { Icon } from "@primer/octicons-react";
+import Reveal from "./Reveal";
 
-const SectionHeading: React.FC<{ title: string; children?: React.ReactNode }> = ({ title, children }) => (
-  <div className="mb-12 grid gap-x-12 gap-y-5 sm:mb-16 lg:grid-cols-12 lg:items-end">
-    <h2 className="text-[clamp(2.5rem,6vw,4.5rem)] lg:col-span-7">{title}</h2>
-    {children && <p className="max-w-lg text-lg text-muted lg:col-span-5">{children}</p>}
+const SectionHeading: React.FC<{ title: string; icon: Icon; children?: React.ReactNode }> = ({ title, icon: Glyph, children }) => (
+  <div className="mb-10 sm:mb-14">
+    <motion.h2
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true }}
+      className="flex items-center gap-4 overflow-hidden pb-2 text-4xl font-extrabold [font-stretch:115%] sm:gap-5 sm:text-6xl">
+      <span className="text-muted" aria-hidden="true">
+        <Glyph size={40} />
+      </span>
+      <motion.span
+        className="block"
+        variants={{ hidden: { y: "115%" }, show: { y: 0 } }}
+        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+      >
+        {title}
+      </motion.span>
+    </motion.h2>
+    {children && (
+      <Reveal delay={0.1}>
+        <p className="mt-3 max-w-2xl text-lg text-muted">{children}</p>
+      </Reveal>
+    )}
   </div>
 );
 

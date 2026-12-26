@@ -1,6 +1,9 @@
 import React from "react";
+import { motion } from "framer-motion";
+import { CodeIcon, FileCodeIcon, TrophyIcon } from "@primer/octicons-react";
 import { useLanguage } from "../contexts/LanguageContext";
 import { certifications, skillGroups } from "../data/skills";
+import Reveal from "./ui/Reveal";
 import SectionHeading from "./ui/SectionHeading";
 
 const ui = {
@@ -13,36 +16,68 @@ const ui = {
   certifications: { en: "Certifications and training", fr: "Certifications et formations", ar: "الشهادات والتدريب" },
 };
 
-/** Technology names stay in Latin script, so each is isolated to keep Arabic lists in order. */
+const Line: React.FC<{ n: number; children: React.ReactNode; indent?: boolean }> = ({ n, children, indent }) => (
+  <motion.div
+    className="flex gap-4 px-4 py-1 hover:bg-panel sm:gap-7 sm:px-6"
+    variants={{ hidden: { opacity: 0, x: -24 }, show: { opacity: 1, x: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } } }}
+  >
+    <span className="w-4 shrink-0 select-none text-end text-muted" aria-hidden="true">{n}</span>
+    <div className={indent ? "ps-2 sm:ps-6" : ""}>{children}</div>
+  </motion.div>
+);
+
+/** The stack as a source file that writes itself, line by line. Code stays left to right in every language. */
 const Skills: React.FC = () => {
   const { tr } = useLanguage();
   return (
-    <section id="skills" className="section">
-      <SectionHeading title={tr(ui.title)}>{tr(ui.subtitle)}</SectionHeading>
+    <section id="skills" className="section border-t border-line bg-panel">
+      <SectionHeading title={tr(ui.title)} icon={CodeIcon}>{tr(ui.subtitle)}</SectionHeading>
 
-      <dl className="border-b border-line">
-        {skillGroups.map((g) => (
-          <div key={g.title.en} className="grid gap-x-12 gap-y-2 border-t border-line py-6 lg:grid-cols-12">
-            <dt className="pt-1 text-base text-muted lg:col-span-3">{tr(g.title)}</dt>
-            <dd className="lg:col-span-9">
-              <ul className="flex flex-wrap gap-x-7 gap-y-1.5 text-xl font-semibold text-heading sm:text-2xl">
-                {g.skills.map((s) => (
-                  <li key={s} dir="ltr">{s}</li>
-                ))}
-              </ul>
-            </dd>
-          </div>
-        ))}
-      </dl>
-
-      <div className="mt-20 grid gap-x-12 gap-y-6 lg:grid-cols-12">
-        <h3 className="text-2xl lg:col-span-3">{tr(ui.certifications)}</h3>
-        <ul className="grid gap-x-12 gap-y-4 sm:grid-cols-2 lg:col-span-9">
-          {certifications.map((c) => (
-            <li key={c.en} className="border-s-2 border-accent ps-4">{tr(c)}</li>
+      <Reveal className="box">
+        <div className="box-head font-mono" dir="ltr">
+          <FileCodeIcon size={16} /> skills.ts
+        </div>
+        <motion.div
+          dir="ltr"
+          className="py-5 font-mono text-[0.9rem] leading-relaxed sm:text-lg sm:leading-relaxed"
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: "0px 0px -25% 0px" }}
+          transition={{ staggerChildren: 0.13 }}
+        >
+          <Line n={1}>
+            <span className="text-[var(--code-key)]">export const</span> <span className="text-[var(--code-name)]">skills</span> = {"{"}
+          </Line>
+          {skillGroups.map((g, i) => (
+            <Line key={g.title.en} n={i + 2} indent>
+              <span className="text-[var(--code-name)]"><bdi>"{tr(g.title)}"</bdi></span>: [
+              {g.skills.map((s, k) => (
+                <React.Fragment key={s}>
+                  <span className="whitespace-nowrap text-[var(--code-string)] transition-colors duration-150 hover:text-heading">"{s}"</span>
+                  {k < g.skills.length - 1 && ", "}
+                </React.Fragment>
+              ))}
+              ],
+            </Line>
           ))}
-        </ul>
-      </div>
+          <Line n={skillGroups.length + 2}>
+            {"};"}
+            <span className="ms-1 inline-block h-[1.1em] w-[0.55em] animate-[blink_1.1s_steps(1)_6] bg-accent align-text-bottom opacity-0" aria-hidden="true" />
+          </Line>
+        </motion.div>
+      </Reveal>
+
+      <h3 className="mb-5 mt-20 text-2xl">{tr(ui.certifications)}</h3>
+      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {certifications.map((c, i) => (
+          <li key={c.en}>
+            <Reveal delay={(i % 3) * 0.08} className="box flex h-full items-start gap-3.5 p-5">
+              <span className="mt-0.5 text-warm" aria-hidden="true"><TrophyIcon size={20} /></span>
+              <span className="font-medium">{tr(c)}</span>
+            </Reveal>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 };

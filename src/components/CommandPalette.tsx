@@ -1,10 +1,11 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CornerDownLeft } from "lucide-react";
-import { useTheme } from "../contexts/ThemeContext";
+import { themes, useTheme } from "../contexts/ThemeContext";
 import { useLanguage, type Language, type Localized } from "../contexts/LanguageContext";
 import { profile } from "../data/profile";
 import { projects } from "../data/projects";
 import { openContact, openCvViewer } from "../lib/events";
+import { scrollToId } from "../lib/scroll";
 import Modal from "./ui/Modal";
 
 type Group = "navigate" | "projects" | "actions" | "settings" | "fun";
@@ -34,7 +35,6 @@ const ui = {
 };
 
 
-const scrollToId = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 const openUrl = (url: string) => window.open(url, "_blank", "noopener,noreferrer");
 
 const CommandPalette: React.FC = () => {
@@ -44,7 +44,7 @@ const CommandPalette: React.FC = () => {
   const [output, setOutput] = useState<string[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
-  const { toggleTheme, theme } = useTheme();
+  const { setTheme } = useTheme();
   const { tr, setLanguage } = useLanguage();
 
   const close = useCallback(() => {
@@ -175,21 +175,17 @@ const CommandPalette: React.FC = () => {
         },
       },
 
-      {
-        id: "theme",
-        cmd: "theme",
-        label: {
-          en: theme === "dark" ? "Switch to light theme" : "Switch to dark theme",
-          fr: theme === "dark" ? "Passer au thème clair" : "Passer au thème sombre",
-          ar: theme === "dark" ? "التبديل إلى المظهر الفاتح" : "التبديل إلى المظهر الداكن",
-        },
+      ...themes.map<Command>((t) => ({
+        id: `theme-${t.id}`,
+        cmd: `theme ${t.id}`,
+        label: t.label,
         group: "settings",
         keywords: "dark light mode",
         run: () => {
-          toggleTheme();
-          return [`✓ theme=${theme === "dark" ? "light" : "dark"}`];
+          setTheme(t.id);
+          return [`✓ theme=${t.id}`];
         },
-      },
+      })),
       lang("en", "English"),
       lang("fr", "Français"),
       lang("ar", "العربية"),
@@ -241,7 +237,7 @@ const CommandPalette: React.FC = () => {
         },
       },
     ];
-  }, [close, setLanguage, theme, toggleTheme]);
+  }, [close, setLanguage, setTheme]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

@@ -9,13 +9,14 @@
       name="description"
       content="Software Developer | MSIT Student at Carnegie Mellon University Africa | Full-Stack & Backend Engineering. From Chad, based in Kigali, Rwanda."
     />
-    <meta name="theme-color" content="#f6f6f7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0f0e10" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f8fa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
     <script>
       // Set theme and direction before first paint, so neither flashes.
       try {
         var t = localStorage.getItem("theme"), l = localStorage.getItem("language");
         if (t ? t === "light" : matchMedia("(prefers-color-scheme: light)").matches) document.documentElement.classList.remove("dark");
+        if (t === "dimmed") document.documentElement.classList.add("dimmed");
         if (l === "ar") document.documentElement.dir = "rtl";
       } catch (e) {}
     </script>
