@@ -205,12 +205,13 @@ const Contact: React.FC = () => {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (status === "sending") return;
+    const website = new FormData(e.currentTarget as HTMLFormElement).get("website");
     setStatus("sending");
     try {
-      const res = await fetch("https://formspree.io/f/mzzgjpzr", {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(topicId ? { ...form, topic: topicId } : form),
+        body: JSON.stringify({ ...form, topic: topicId, website }),
       });
       if (!res.ok) throw new Error(String(res.status));
       setPosted({ ...form, topicId });
@@ -227,7 +228,7 @@ const Contact: React.FC = () => {
   const input = (name: "name" | "email" | "subject", type = "text", autoComplete?: string) => (
     <div>
       <label htmlFor={`contact-${name}`} className="mb-1.5 block text-[0.95rem] font-semibold text-heading">{tr(ui[name])}</label>
-      <input id={`contact-${name}`} name={name} type={type} value={form[name]} onChange={onChange} required autoComplete={autoComplete} className="field" />
+      <input id={`contact-${name}`} name={name} type={type} value={form[name]} onChange={onChange} required maxLength={name === "name" ? 100 : 200} autoComplete={autoComplete} className="field" />
     </div>
   );
 
@@ -315,6 +316,8 @@ const Contact: React.FC = () => {
                         }}
                         className="space-y-5 p-4 sm:p-5"
                       >
+                        {/* a trap for bots; people never see or reach it */}
+                        <input name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
                         <fieldset>
                           <legend className="mb-1 text-[0.95rem] font-semibold text-heading">{tr(ui.topic)}</legend>
                           <div className="flex flex-wrap gap-x-2">
@@ -334,7 +337,7 @@ const Contact: React.FC = () => {
                         {input("subject")}
                         <div>
                           <label htmlFor="contact-message" className="mb-1.5 block text-[0.95rem] font-semibold text-heading">{tr(ui.message)}</label>
-                          <textarea id="contact-message" name="message" value={form.message} onChange={onChange} required rows={5} data-lenis-prevent dir="auto" className="field block resize-y" />
+                          <textarea id="contact-message" name="message" value={form.message} onChange={onChange} required maxLength={5000} rows={5} data-lenis-prevent dir="auto" className="field block resize-y" />
                         </div>
                         <div className="grid gap-5 sm:grid-cols-2">
                           {input("name", "text", "name")}
