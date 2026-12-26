@@ -4,14 +4,14 @@ import type { Icon } from "@primer/octicons-react";
 import Reveal from "./Reveal";
 
 const SectionHeading: React.FC<{ title: string; icon: Icon; children?: React.ReactNode }> = ({ title, icon: Glyph, children }) => (
-  <div className="mb-10 sm:mb-14">
+  <div className="mb-8 sm:mb-14">
     <motion.h2
       initial="hidden"
       whileInView="show"
       viewport={{ once: true }}
       className="flex items-center gap-4 overflow-hidden pb-2 text-4xl font-extrabold [font-stretch:115%] sm:gap-5 sm:text-6xl">
       <span className="text-muted" aria-hidden="true">
-        <Glyph size={40} />
+        <Glyph size={40} className="h-8 w-8 sm:h-10 sm:w-10" />
       </span>
       <motion.span
         className="block"

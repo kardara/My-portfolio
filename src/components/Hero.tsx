@@ -49,17 +49,17 @@ const Hero: React.FC = () => {
     <section id="home">
       <div className="overflow-hidden border-b border-line">
         <motion.div style={{ y: drift }}>
-          <ContributionBanner className="h-48 sm:h-64 lg:h-[19rem]" />
+          <ContributionBanner className="h-48 sm:h-64 lg:h-[19rem] [@media(max-height:500px)]:!h-40" />
         </motion.div>
       </div>
 
-      <div className="wrap relative grid gap-x-14 gap-y-8 bg-surface pb-16 lg:grid-cols-[17rem_1fr] lg:grid-rows-[auto_1fr]">
+      <div className="wrap relative grid gap-x-14 gap-y-8 bg-surface pb-14 lg:grid-cols-[17rem_1fr] lg:grid-rows-[auto_1fr]">
         <div>
           <motion.div
             initial={reduce ? false : { scale: 0.6, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ type: "spring", stiffness: 160, damping: 16, delay: 0.1 }}
-            className="relative -mt-14 aspect-square w-36 sm:-mt-20 overflow-hidden rounded-full border-[6px] border-surface bg-panel shadow-lg sm:w-52 lg:-mt-28 lg:w-full"
+            className="relative -mt-14 aspect-square w-36 sm:-mt-20 [@media(max-height:500px)]:!-mt-12 [@media(max-height:500px)]:!w-28 overflow-hidden rounded-full border-[6px] border-surface bg-panel shadow-lg sm:w-52 lg:-mt-28 lg:w-full"
           >
             <img src={profile.photo} alt={name} width={620} height={620} className="h-full w-full object-cover transition-transform duration-500 ease-out hover:scale-105" />
           </motion.div>
@@ -91,8 +91,8 @@ const Hero: React.FC = () => {
           <motion.div initial={reduce ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.7, ease }}>
             <p className="mt-6 max-w-2xl text-lg text-muted">{tr(ui.detail)}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <button onClick={openContact} className="btn-fill">{tr(ui.contact)}</button>
-              <button onClick={openCvViewer} className="btn-line">{tr(ui.cv)}</button>
+              <button onClick={openContact} className="btn-fill max-sm:flex-1">{tr(ui.contact)}</button>
+              <button onClick={openCvViewer} className="btn-line max-sm:flex-1">{tr(ui.cv)}</button>
             </div>
           </motion.div>
         </div>
@@ -103,7 +103,7 @@ const Hero: React.FC = () => {
             <li key={f.text} className="flex min-h-[2.25rem] items-center gap-2.5">
               <span className="text-muted" aria-hidden="true"><f.icon size={17} /></span>
               {f.href ? (
-                <a href={f.href} {...(f.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="py-2 hover:text-accent hover:underline">
+                <a href={f.href} {...(f.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="inline-flex min-h-[2.75rem] items-center hover:text-accent hover:underline">
                   <bdi>{f.text}</bdi>
                 </a>
               ) : (

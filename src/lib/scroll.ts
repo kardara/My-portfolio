@@ -60,9 +60,14 @@ export const scrollToId = (id: string) => {
   window.setTimeout(() => {
     const el = document.getElementById(id);
     if (!el) return;
-    const top = id === "home" ? 0 : el.getBoundingClientRect().top + window.scrollY - OFFSET;
-    if (lenis) lenis.scrollTo(top, { duration: 1.3, easing: (t) => 1 - Math.pow(1 - t, 4) });
-    else window.scrollTo({ top });
+    const target = () => (id === "home" ? 0 : el.getBoundingClientRect().top + window.scrollY - OFFSET);
+    if (!lenis) return window.scrollTo({ top: target() });
+    lenis.scrollTo(target(), {
+      duration: 1.3,
+      easing: (t) => 1 - Math.pow(1 - t, 4),
+      // something on the way may have loaded and changed height: settle on where the section is now
+      onComplete: () => Math.abs(target() - window.scrollY) > 4 && lenis?.scrollTo(target(), { duration: 0.3 }),
+    });
   }, 40);
 };
 

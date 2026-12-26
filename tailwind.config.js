@@ -5,6 +5,8 @@ const token = (name) => `color-mix(in srgb, var(${name}) calc(<alpha-value> * 10
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   darkMode: 'class',
+  // on touch screens a tap would otherwise leave the hover style stuck
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     extend: {
       colors: {

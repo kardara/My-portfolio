@@ -73,6 +73,9 @@
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
     color-scheme: light;
   }
   html.dark {
@@ -123,7 +126,7 @@
   }
 
   .section {
-    @apply wrap py-20 sm:py-28;
+    @apply wrap py-16 sm:py-28;
   }
 
   .box {

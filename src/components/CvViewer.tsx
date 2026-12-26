@@ -69,7 +69,7 @@ const CvViewer: React.FC = () => {
   const close = useCallback(() => setOpen(false), []);
 
   return (
-    <Modal open={open} onClose={close} label={tr(ui.title)} className="h-[100dvh] w-full sm:h-[94dvh] sm:w-[min(58rem,calc(100vw-3rem))]">
+    <Modal open={open} onClose={close} label={tr(ui.title)} className="h-[100dvh] w-full max-sm:rounded-none max-sm:border-0 sm:h-[94dvh] sm:w-[min(58rem,calc(100vw-3rem))]">
       <div className="flex h-full flex-col">
         <div className="flex items-center gap-1 border-b border-line bg-panel px-2 py-1.5">
           <h2 className="min-w-0 flex-1 truncate ps-3 text-lg tracking-normal sm:ps-4">{tr(ui.title)}</h2>

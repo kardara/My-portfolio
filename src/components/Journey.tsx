@@ -3,6 +3,7 @@ import { motion, useMotionTemplate, useReducedMotion, useScroll, useSpring, useT
 import { ArrowLeftIcon, GitBranchIcon, GitCommitIcon } from "@primer/octicons-react";
 import { useLanguage, type Language, type Localized } from "../contexts/LanguageContext";
 import { kindLabels, milestones, type MilestoneKind } from "../data/journey";
+import { useMediaQuery } from "../lib/useMediaQuery";
 import SectionHeading from "./ui/SectionHeading";
 
 const ui = {
@@ -40,12 +41,14 @@ const lanes: Record<MilestoneKind, { x: number; color: string }> = {
 };
 /** Distance from the top of a row to its dot. */
 const DOT = 34;
+/** Phones get tighter lanes, so the text keeps its width. */
+const COMPACT = 0.6;
 const BEND = 46;
 
-const branchPath = (kind: MilestoneKind, ys: number[]) => {
+const branchPath = (kind: MilestoneKind, ys: number[], squeeze: number) => {
   const own = ys.filter((_, i) => ordered[i].kind === kind);
-  const x0 = lanes.education.x;
-  const x = lanes[kind].x;
+  const x0 = lanes.education.x * squeeze;
+  const x = lanes[kind].x * squeeze;
   const top = own[0];
   const bottom = own[own.length - 1];
   if (kind === "education") return `M ${x0} ${top} V ${ys[ys.length - 1] + BEND}`;
@@ -58,6 +61,7 @@ const Journey: React.FC = () => {
   const { tr, language } = useLanguage();
   const listRef = useRef<HTMLOListElement>(null);
   const reduce = useReducedMotion();
+  const squeeze = useMediaQuery("(max-width: 639px)") ? COMPACT : 1;
   const [ys, setYs] = useState<number[]>([]);
   const [height, setHeight] = useState(0);
   const { scrollYProgress } = useScroll({ target: listRef, offset: ["start 75%", "end 65%"] });
@@ -79,7 +83,7 @@ const Journey: React.FC = () => {
   }, []);
 
   const kinds: MilestoneKind[] = ["education", "work", "community"];
-  const paths = ys.length ? kinds.map((k) => ({ k, d: branchPath(k, ys) })) : [];
+  const paths = ys.length ? kinds.map((k) => ({ k, d: branchPath(k, ys, squeeze) })) : [];
 
   return (
     <section id="journey" className="section overflow-x-clip border-t border-line bg-panel">
@@ -113,7 +117,7 @@ const Journey: React.FC = () => {
             <motion.span
               key={y}
               className="absolute h-4 w-4 rounded-full border-[3px] border-panel"
-              style={{ left: lanes[ordered[i].kind].x - 8, top: y - 8, background: lanes[ordered[i].kind].color }}
+              style={{ left: lanes[ordered[i].kind].x * squeeze - 8, top: y - 8, background: lanes[ordered[i].kind].color }}
               initial={reduce ? false : { scale: 0 }}
               whileInView={{ scale: 1 }}
               viewport={{ once: true, margin: "0px 0px -28% 0px" }}
@@ -122,7 +126,7 @@ const Journey: React.FC = () => {
           ))}
         </div>
 
-        <ol ref={listRef} className="relative space-y-4 pb-12 ps-[5.25rem] sm:ps-24">
+        <ol ref={listRef} className="relative space-y-4 pb-12 ps-[3.1rem] sm:ps-24">
           {ordered.map((m) => (
             <motion.li
               key={`${m.period}-${m.org}`}
@@ -130,7 +134,7 @@ const Journey: React.FC = () => {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "0px 0px -18% 0px" }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="box p-5 transition-colors duration-300 hover:border-muted"
+              className="box p-4 transition-colors sm:p-5 duration-300 hover:border-muted"
             >
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
                 <h3 className="text-lg leading-snug sm:text-xl">{tr(m.title)}</h3>

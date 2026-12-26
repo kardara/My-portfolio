@@ -48,7 +48,7 @@ const CaseStudy: React.FC<{ project: Project | null; onClose: () => void; onStep
   ].filter((s): s is { label: Localized; body: Localized } => Boolean(s.body));
 
   return (
-    <Modal open={!!project} onClose={onClose} label={project?.title ?? ""} className="h-[100dvh] w-full sm:h-fit sm:w-[min(60rem,calc(100vw-3rem))]">
+    <Modal open={!!project} onClose={onClose} label={project?.title ?? ""} className="h-[100dvh] w-full max-sm:rounded-none max-sm:border-0 sm:h-fit sm:w-[min(60rem,calc(100vw-3rem))]">
       {project && (
         <div className="flex h-full flex-col sm:max-h-[92dvh]">
           <div className="flex items-center justify-end border-b border-line bg-panel px-2 py-1">
@@ -66,7 +66,7 @@ const CaseStudy: React.FC<{ project: Project | null; onClose: () => void; onStep
             </button>
           </div>
 
-          <div ref={scroller} className="flex-1 overflow-y-auto overscroll-contain px-5 py-8 sm:px-10 sm:py-10">
+          <div ref={scroller} className="flex-1 overflow-y-auto overscroll-contain px-[1.125rem] py-7 sm:px-10 sm:py-10">
             <h2 className="text-3xl font-extrabold [font-stretch:112%] sm:text-5xl">{project.title}</h2>
             <p className="mt-5 max-w-2xl text-lg">{tr(project.summary)}</p>
 
@@ -87,7 +87,7 @@ const CaseStudy: React.FC<{ project: Project | null; onClose: () => void; onStep
             )}
 
             {project.image && (
-              <img src={project.image} alt="" className="mt-10 w-full rounded border border-line" />
+              <img src={project.image} alt="" className="mt-8 w-full sm:mt-10 rounded border border-line" />
             )}
             {project.id === "safe-ride" && (
               <div className="box mt-10">
