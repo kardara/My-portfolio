@@ -14,9 +14,9 @@ const ui = {
     ar: "درست التمريض وتطوعت مع الصليب الأحمر في تشاد قبل أن أختار البرمجيات.",
   },
   body: {
-    en: "In 2023 I moved to Kigali for a degree in information technology. I went on to help teach web technology there, and now I build the university's information systems. At Carnegie Mellon University Africa I'm specializing in AI and machine learning. What interests me most is research and technology that addresses challenges in Africa.",
-    fr: "En 2023, je me suis installé à Kigali pour une licence en technologies de l'information. J'y ai ensuite été assistant d'enseignement en technologies web, et je développe aujourd'hui les systèmes d'information de l'université. À Carnegie Mellon University Africa, je me spécialise en IA et apprentissage automatique. Ce qui m'intéresse le plus : la recherche et la technologie au service des défis de l'Afrique.",
-    ar: "في 2023 انتقلت إلى كيغالي لدراسة تقنية المعلومات. ثم عملت هناك مساعد تدريس في تقنيات الويب، وأبني اليوم أنظمة معلومات الجامعة. وفي جامعة كارنيغي ميلون أفريقيا أتخصص في الذكاء الاصطناعي وتعلم الآلة. أكثر ما يهمني البحث والتقنية التي تعالج تحديات أفريقيا.",
+    en: "In 2023 I moved to Kigali for a degree in information technology. I went on to help teach web technology there, and now I build the university's information systems. I'm also doing my Master of Science in Information Technology at Carnegie Mellon University Africa. What interests me most is research and technology that addresses challenges in Africa.",
+    fr: "En 2023, je me suis installé à Kigali pour une licence en technologies de l'information. J'y ai ensuite été assistant d'enseignement en technologies web, et je développe aujourd'hui les systèmes d'information de l'université. Je prépare aussi un Master of Science in Information Technology à Carnegie Mellon University Africa. Ce qui m'intéresse le plus : la recherche et la technologie au service des défis de l'Afrique.",
+    ar: "في 2023 انتقلت إلى كيغالي لدراسة تقنية المعلومات. ثم عملت هناك مساعد تدريس في تقنيات الويب، وأبني اليوم أنظمة معلومات الجامعة. كما أدرس ماجستير تقنية المعلومات في جامعة كارنيغي ميلون أفريقيا. أكثر ما يهمني البحث والتقنية التي تعالج تحديات أفريقيا.",
   },
   now: { en: "What I'm doing now", fr: "Ce que je fais en ce moment", ar: "ما أفعله الآن" },
   updated: { en: "Updated", fr: "Mis à jour :", ar: "آخر تحديث:" },

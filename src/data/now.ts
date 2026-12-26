@@ -16,9 +16,9 @@ export const nowItems: NowItem[] = [
   {
     label: { en: "Studying", fr: "J'étudie", ar: "أدرس" },
     text: {
-      en: "MSIT at Carnegie Mellon University Africa, specializing in AI & machine learning.",
-      fr: "Le MSIT à Carnegie Mellon University Africa, spécialisation IA & apprentissage automatique.",
-      ar: "ماجستير تقنية المعلومات في جامعة كارنيغي ميلون أفريقيا، بتخصص الذكاء الاصطناعي وتعلم الآلة.",
+      en: "Master of Science in Information Technology (MSIT) at Carnegie Mellon University Africa.",
+      fr: "Le Master of Science in Information Technology (MSIT) à Carnegie Mellon University Africa.",
+      ar: "ماجستير تقنية المعلومات في جامعة كارنيغي ميلون أفريقيا.",
     },
   },
   {
