@@ -1,5 +1,7 @@
 export const profile = {
   name: "Abdoulaye Zakaria Djerou",
+  /** The same name in Arabic, shown when the site is in Arabic. */
+  nameAr: "عبد الله زكريا جيرو",
   handle: "kardara",
   email: "azdjerou@gmail.com",
   phone: "+250 791 375 009",
@@ -12,7 +14,7 @@ export const profile = {
   cv: `${import.meta.env.BASE_URL}Zakaria_CV.pdf`,
   /** Page previews live in public/cv; regenerate with `npm run cv`. */
   cvPages: 2,
-  photo: `${import.meta.env.BASE_URL}kardara.webp`,
+  photo: `${import.meta.env.BASE_URL}portrait.webp`,
 };
 
 export const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;

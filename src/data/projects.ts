@@ -18,8 +18,6 @@ export type Project = {
   highlights: Localized[];
   stack: string[];
   image?: string;
-  /** Visual used when there is no screenshot */
-  accent: string;
   github?: string;
   demo?: string;
   isPrivate?: boolean;
@@ -33,7 +31,7 @@ export const projects: Project[] = [
     year: "2025 – 26",
     category: "web",
     featured: true,
-    context: { en: "University system · Full-stack", fr: "Système universitaire · Full-stack", ar: "نظام جامعي · تطوير متكامل" },
+    context: { en: "University system · Full-stack · Live", fr: "Système universitaire · Full-stack · En ligne", ar: "نظام جامعي · تطوير متكامل · منشور" },
     summary: {
       en: "A centralized academic management platform that replaces AUCA's legacy registration process, from course registration to a five-step validation workflow across departments, registrar and finance.",
       fr: "Une plateforme de gestion académique centralisée qui remplace l'ancien processus d'inscription de l'AUCA, de l'inscription aux cours jusqu'à une validation en cinq étapes entre départements, scolarité et finances.",
@@ -62,8 +60,46 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "TypeScript", "Spring Boot", "Java 21", "PostgreSQL", "jOOQ", "Flyway", "Docker"],
     image: asset("projects/auca-ims.webp"),
-    accent: "#58a6ff",
+    demo: "https://edulink.auca.ac.rw",
     github: "https://github.com/kardara/auca-ims-frontend",
+  },
+  {
+    id: "auca-website",
+    title: "AUCA Website & Online Admissions",
+    year: "2025 – 26",
+    category: "web",
+    featured: true,
+    context: { en: "University website · Full-stack · Live", fr: "Site universitaire · Full-stack · En ligne", ar: "موقع جامعي · تطوير متكامل · منشور" },
+    summary: {
+      en: "AUCA's official website and online admissions platform: the public site, undergraduate and graduate applications, an applicant dashboard, and an admin back office for applications and content.",
+      fr: "Le site officiel de l'AUCA et sa plateforme d'admission en ligne : le site public, les candidatures de licence et de master, un espace candidat et un back-office pour gérer candidatures et contenus.",
+      ar: "الموقع الرسمي لجامعة AUCA ومنصة القبول الإلكتروني: الموقع العام، وطلبات البكالوريوس والدراسات العليا، ولوحة للمتقدمين، ولوحة إدارة للطلبات والمحتوى.",
+    },
+    problem: {
+      en: "Admissions ran on paper and scattered tools, and the university's news, programmes, fees and publications lived in separate places. Admissions staff needed one place to open intakes, review applications and documents, and issue admission letters.",
+      fr: "Les admissions reposaient sur le papier et des outils dispersés, et les actualités, programmes, frais et publications de l'université étaient éparpillés. Le service des admissions avait besoin d'un seul endroit pour ouvrir les sessions, examiner candidatures et documents, et délivrer les lettres d'admission.",
+      ar: "كانت إجراءات القبول تعتمد على الورق وأدوات متفرقة، وكانت أخبار الجامعة وبرامجها ورسومها ومنشوراتها موزعة في أماكن مختلفة. احتاج مكتب القبول إلى مكان واحد لفتح دورات القبول ومراجعة الطلبات والمستندات وإصدار خطابات القبول.",
+    },
+    solution: {
+      en: "A Next.js 15 / React 19 application with Prisma on MongoDB and NextAuth. Applicants fill multi-step undergraduate and graduate forms with saved drafts, eligibility checks and document uploads, then follow their status and download their admission letter as a PDF. Admins manage intakes and cohorts, review and flag documents, and edit news, the Media Center (imported from the old WordPress site), a page-flip journal, fee structures and job adverts. It ships as a Docker container behind IIS.",
+      fr: "Une application Next.js 15 / React 19 avec Prisma sur MongoDB et NextAuth. Les candidats remplissent des formulaires de licence et de master en plusieurs étapes, avec brouillons, vérification d'éligibilité et dépôt de documents, puis suivent leur dossier et téléchargent leur lettre d'admission en PDF. Les administrateurs gèrent sessions et cohortes, examinent et signalent les documents, et éditent actualités, Media Center (importé de l'ancien site WordPress), revue feuilletable, structures de frais et offres d'emploi. Le tout est déployé en conteneur Docker derrière IIS.",
+      ar: "تطبيق Next.js 15 / React 19 مع Prisma على MongoDB وNextAuth. يملأ المتقدمون نماذج متعددة الخطوات للبكالوريوس والدراسات العليا مع حفظ المسودات والتحقق من الأهلية ورفع المستندات، ثم يتابعون حالة طلباتهم ويحمّلون خطاب القبول بصيغة PDF. ويدير المسؤولون دورات القبول والدفعات، ويراجعون المستندات ويضعون عليها ملاحظات، ويحررون الأخبار والمركز الإعلامي (المستورد من موقع WordPress القديم) والمجلة بتصفح الصفحات وهياكل الرسوم وإعلانات الوظائف. ويُنشر التطبيق في حاوية Docker خلف IIS.",
+    },
+    role: {
+      en: "Co-developer in a two-person team: application editing and document flags, eligibility and intake/cohort logic, fee structures, job adverts, the Media Center and journal, admin content management, and the Docker deployment.",
+      fr: "Co-développeur dans une équipe de deux : modification des candidatures et signalement des documents, logique d'éligibilité et de sessions/cohortes, structures de frais, offres d'emploi, Media Center et revue, gestion des contenus et déploiement Docker.",
+      ar: "مطور مشارك ضمن فريق من شخصين: تعديل الطلبات ووضع الملاحظات على المستندات، ومنطق الأهلية ودورات القبول والدفعات، وهياكل الرسوم، وإعلانات الوظائف، والمركز الإعلامي والمجلة، وإدارة المحتوى، والنشر عبر Docker.",
+    },
+    highlights: [
+      { en: "Live at web.auca.ac.rw for 5,000+ students", fr: "En ligne sur web.auca.ac.rw pour plus de 5 000 étudiants", ar: "منشور على web.auca.ac.rw لأكثر من 5000 طالب" },
+      { en: "Undergraduate and graduate applications with drafts and eligibility checks", fr: "Candidatures licence et master avec brouillons et vérification d'éligibilité", ar: "طلبات البكالوريوس والدراسات العليا مع المسودات والتحقق من الأهلية" },
+      { en: "Admin back office: intakes, document review, content, fees, jobs", fr: "Back-office : sessions, examen des documents, contenus, frais, emplois", ar: "لوحة إدارة: دورات القبول ومراجعة المستندات والمحتوى والرسوم والوظائف" },
+      { en: "PDF admission letters, page-flip journal, Media Center imported from WordPress", fr: "Lettres d'admission en PDF, revue feuilletable, Media Center importé de WordPress", ar: "خطابات قبول PDF، ومجلة بتصفح الصفحات، ومركز إعلامي مستورد من WordPress" },
+    ],
+    stack: ["Next.js 15", "React 19", "TypeScript", "Prisma", "MongoDB", "NextAuth", "Tailwind CSS", "Docker"],
+    image: asset("projects/auca-website.webp"),
+    demo: "https://web.auca.ac.rw",
+    isPrivate: true,
   },
   {
     id: "haggar-royal",
@@ -94,7 +130,6 @@ export const projects: Project[] = [
     ],
     stack: ["React", "TypeScript", "Vite", "Framer Motion"],
     image: asset("projects/haggar-royal.webp"),
-    accent: "#8b1d4f",
     github: "https://github.com/kardara/haggar-royal",
     demo: "https://haggar-royal.vercel.app",
   },
@@ -126,7 +161,6 @@ export const projects: Project[] = [
       { en: "Siren, vibration and GPS until accepted", fr: "Sirène, vibration et GPS jusqu'à acceptation", ar: "صفارة واهتزاز وموقع حتى القبول" },
     ],
     stack: ["Flutter", "Dart", "Arduino", "C++", "BLE"],
-    accent: "#e95420",
     github: "https://github.com/kardara/SafeRideFlutter",
   },
   {
@@ -147,7 +181,6 @@ export const projects: Project[] = [
     ],
     stack: ["React", "TypeScript", "React Router", "Vite"],
     image: asset("projects/agro-pastoral.webp"),
-    accent: "#1f5130",
     github: "https://github.com/kardara/agro-pastoral",
     demo: "https://agro-pastoral.vercel.app",
   },
@@ -168,7 +201,6 @@ export const projects: Project[] = [
       { en: "Technical implementation of the platform", fr: "Mise en œuvre technique de la plateforme", ar: "التنفيذ التقني للمنصة" },
     ],
     stack: ["React", "Next.js", "Spring Boot", "PostgreSQL"],
-    accent: "#10b981",
   },
   {
     id: "studybuddy",
@@ -187,7 +219,6 @@ export const projects: Project[] = [
       { en: "Features designed around how students learn", fr: "Fonctionnalités pensées autour de l'apprentissage des étudiants", ar: "ميزات مصممة حول طريقة تعلم الطلاب" },
     ],
     stack: ["ASP.NET", "C#", "OpenAI", "OpenRouter"],
-    accent: "#6366f1",
   },
   {
     id: "webtech-react",
@@ -206,28 +237,7 @@ export const projects: Project[] = [
       { en: "Component-based design for teaching", fr: "Conception par composants, pensée pour l'enseignement", ar: "تصميم قائم على المكونات لأغراض التدريس" },
     ],
     stack: ["React", "JavaScript", "Vite", "Tailwind CSS", "Axios"],
-    accent: "#f97316",
     github: "https://github.com/kardara",
-  },
-  {
-    id: "auca-apply",
-    title: "AUCA Online Application",
-    year: "2025",
-    category: "web",
-    context: { en: "University system", fr: "Système universitaire", ar: "نظام جامعي" },
-    summary: {
-      en: "Admissions portal where prospective students apply online, with form validation and integration with backend services.",
-      fr: "Portail d'admission où les futurs étudiants postulent en ligne, avec validation des formulaires et intégration aux services back-end.",
-      ar: "بوابة قبول يتقدم عبرها الطلاب المحتملون عبر الإنترنت، مع التحقق من النماذج والتكامل مع خدمات الخادم.",
-    },
-    highlights: [
-      { en: "Multi-step application flow", fr: "Parcours de candidature en plusieurs étapes", ar: "مسار تقديم متعدد الخطوات" },
-      { en: "Schema-based form validation", fr: "Validation de formulaires par schéma", ar: "تحقق من النماذج بالاعتماد على مخطط" },
-      { en: "Accessible component library (Radix UI)", fr: "Bibliothèque de composants accessibles (Radix UI)", ar: "مكتبة مكونات سهلة الوصول (Radix UI)" },
-    ],
-    stack: ["React", "TypeScript", "Tailwind CSS", "Radix UI"],
-    accent: "#3fb950",
-    github: "https://github.com/kardara/auca-online-application-fronend",
   },
   {
     id: "mytask",
@@ -246,7 +256,6 @@ export const projects: Project[] = [
       { en: "Full CRUD task lifecycle", fr: "Cycle de vie CRUD complet des tâches", ar: "دورة حياة كاملة للمهام (إنشاء، قراءة، تعديل، حذف)" },
     ],
     stack: ["React", "TypeScript", "Java", "Tailwind CSS"],
-    accent: "#a855f7",
     github: "https://github.com/kardara/MyTaskMangement_BestSeller_Interview_Frontend",
   },
   {
@@ -267,7 +276,6 @@ export const projects: Project[] = [
     ],
     stack: ["Java", "Swing", "MySQL"],
     image: asset("projects/auca-lms.webp"),
-    accent: "#f59e0b",
     github: "https://github.com/kardara/auca-lms-testing",
   },
   {
@@ -287,7 +295,6 @@ export const projects: Project[] = [
       { en: "Printable reports", fr: "Rapports imprimables", ar: "تقارير قابلة للطباعة" },
     ],
     stack: ["PHP", "MySQL", "JavaScript", "Bootstrap"],
-    accent: "#0ea5e9",
     github: "https://github.com/kardara/Kardara-Stock-Management-System",
   },
   {
@@ -307,12 +314,10 @@ export const projects: Project[] = [
       { en: "Cross-platform with Flutter", fr: "Multiplateforme avec Flutter", ar: "متعدد المنصات باستخدام Flutter" },
     ],
     stack: ["Flutter", "Dart", "SQLite"],
-    accent: "#14b8a6",
   },
 ];
 
-export const categoryLabels: Record<"all" | ProjectCategory, Localized> = {
-  all: { en: "All", fr: "Tous", ar: "الكل" },
+export const categoryLabels: Record<ProjectCategory, Localized> = {
   web: { en: "Web", fr: "Web", ar: "الويب" },
   mobile: { en: "Mobile & IoT", fr: "Mobile & IoT", ar: "الجوال وإنترنت الأشياء" },
   desktop: { en: "Desktop", fr: "Bureau", ar: "سطح المكتب" },

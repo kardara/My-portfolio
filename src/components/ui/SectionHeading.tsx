@@ -1,34 +1,10 @@
 import React from "react";
-import { motion } from "framer-motion";
 
-type Props = {
-  /** Terminal-style command shown above the title, e.g. "projects --showcase" */
-  command: string;
-  title: string;
-  subtitle?: React.ReactNode;
-  children?: React.ReactNode;
-};
-
-/** Section title block; fades up once as it enters the viewport. */
-const SectionHeading: React.FC<Props> = ({ command, title, subtitle, children }) => (
-  <motion.div
-    initial={{ opacity: 0, y: 16 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, margin: "-60px" }}
-    transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-    className="text-center mb-12 sm:mb-16"
-  >
-    <div className="section-tag">
-      <span className="text-secondary">$</span> {command}
-    </div>
-
-    <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold dev-heading tracking-tight">{title}</h2>
-
-    <div className="section-divider" />
-
-    {subtitle && <p className="text-base sm:text-lg dev-muted max-w-2xl mx-auto leading-relaxed">{subtitle}</p>}
-    {children}
-  </motion.div>
+const SectionHeading: React.FC<{ title: string; children?: React.ReactNode }> = ({ title, children }) => (
+  <div className="mb-12 grid gap-x-12 gap-y-5 sm:mb-16 lg:grid-cols-12 lg:items-end">
+    <h2 className="text-[clamp(2.5rem,6vw,4.5rem)] lg:col-span-7">{title}</h2>
+    {children && <p className="max-w-lg text-lg text-muted lg:col-span-5">{children}</p>}
+  </div>
 );
 
 export default SectionHeading;
