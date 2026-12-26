@@ -4,7 +4,7 @@ import { themes, useTheme } from "../contexts/ThemeContext";
 import { useLanguage, type Language, type Localized } from "../contexts/LanguageContext";
 import { profile } from "../data/profile";
 import { projects } from "../data/projects";
-import { openContact, openCvViewer } from "../lib/events";
+import { openContact, openCvViewer, openProject } from "../lib/events";
 import { scrollToId } from "../lib/scroll";
 import Modal from "./ui/Modal";
 
@@ -93,7 +93,7 @@ const CommandPalette: React.FC = () => {
         run: () => {
           close();
           scrollToId("projects");
-          window.dispatchEvent(new CustomEvent("open-project", { detail: p.id }));
+          openProject(p.id);
         },
       })),
 
