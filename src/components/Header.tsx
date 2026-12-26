@@ -75,9 +75,9 @@ const Header: React.FC = () => {
   return (
     <>
       <header className="wrap flex h-16 items-center gap-2 bg-panel sm:gap-3">
-        <a href="#home" className="flex min-w-0 items-center gap-3" dir="ltr">
+        <a href="#home" className="flex min-h-[2.75rem] min-w-0 items-center gap-3" dir="ltr">
           <img src={asset("favicon.svg")} alt="" className="h-8 w-8 rounded" />
-          <span className="truncate text-heading max-[359px]:hidden">
+          <span className="truncate text-heading max-[374px]:hidden">
             <strong className="sm:font-normal">{profile.handle}</strong>
             <span className="max-sm:hidden"> <span className="text-muted">/</span> <strong>portfolio</strong></span>
           </span>
@@ -86,7 +86,7 @@ const Header: React.FC = () => {
         <button
           onClick={openCommandPalette}
           aria-label={tr(ui.searchLabel)}
-          className="ms-auto flex h-10 items-center gap-2 rounded border border-line bg-surface px-3 text-sm text-muted transition-colors duration-200 hover:border-muted max-lg:w-11 max-lg:justify-center max-lg:px-0"
+          className="ms-auto flex h-11 items-center gap-2 rounded border border-line bg-surface px-3 text-sm text-muted transition-colors duration-200 hover:border-muted max-lg:w-11 max-lg:justify-center max-lg:px-0"
         >
           <SearchIcon size={16} />
           <span className="hidden whitespace-nowrap lg:inline">
@@ -101,7 +101,7 @@ const Header: React.FC = () => {
               onClick={() => setLanguage(l.code)}
               aria-label={l.name}
               aria-pressed={language === l.code}
-              className={`grid h-11 w-9 place-items-center rounded text-sm transition-colors duration-200 ${
+              className={`grid h-11 w-10 place-items-center rounded text-sm transition-colors duration-200 ${
                 language === l.code ? "font-bold text-heading" : "text-muted hover:text-heading"
               }`}
             >
@@ -136,7 +136,7 @@ const Header: React.FC = () => {
           <img src={profile.photo} alt="" width={28} height={28} className="h-7 w-7 rounded-full" />
           {language === "ar" ? profile.nameAr : profile.name}
         </a>
-        <ul ref={listRef} className="flex overflow-x-auto px-[calc(var(--gutter)-0.75rem)] [scrollbar-width:none]">
+        <ul ref={listRef} className="flex overflow-x-auto overflow-y-hidden overscroll-x-contain px-[calc(var(--gutter)-0.75rem)] [scrollbar-width:none]">
           {tabs.map((t) => (
             <li key={t.id} className="relative shrink-0">
               <a

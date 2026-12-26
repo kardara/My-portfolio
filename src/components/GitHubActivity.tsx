@@ -97,9 +97,9 @@ const GitHubActivity: React.FC = () => {
 
   return (
     <div>
-      <div className="mb-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
         <h3 className="text-2xl">{tr(ui.title)}</h3>
-        <a href={profile.github} target="_blank" rel="noopener noreferrer" className="link">
+        <a href={profile.github} target="_blank" rel="noopener noreferrer" className="link inline-flex min-h-[2.75rem] items-center">
           {tr(ui.profile)}
         </a>
       </div>
@@ -107,7 +107,7 @@ const GitHubActivity: React.FC = () => {
       {failed ? (
         <p className="box p-6 text-muted">{tr(ui.error)}</p>
       ) : (
-        <div className="box grid gap-x-12 gap-y-8 p-6 lg:grid-cols-12">
+        <div className="box grid gap-x-12 gap-y-8 p-5 sm:p-6 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="text-lg">
               <span className="font-bold text-heading">{data ? data.publicRepos : "…"}</span> {tr(ui.repos)}
@@ -149,6 +149,8 @@ const GitHubActivity: React.FC = () => {
               width={663}
               height={104}
               className="h-auto w-full min-w-[640px] dark:hue-rotate-180 dark:invert"
+              // on narrow screens the chart scrolls sideways: start at the latest weeks
+              onLoad={(e) => (e.currentTarget.parentElement!.scrollLeft = e.currentTarget.scrollWidth)}
               onError={(e) => (e.currentTarget.parentElement!.style.display = "none")}
             />
           </div>

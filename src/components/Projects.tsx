@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useMotionTemplate, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { LinkExternalIcon, LockIcon, RepoIcon } from "@primer/octicons-react";
 import { useLanguage, type Localized } from "../contexts/LanguageContext";
+import { useMediaQuery } from "../lib/useMediaQuery";
 import { categoryLabels, projects, type Project } from "../data/projects";
 import { profile } from "../data/profile";
 import CaseStudy from "./CaseStudy";
@@ -53,6 +54,8 @@ type StackCardProps = { project: Project; index: number; count: number; progress
 const StackCard: React.FC<StackCardProps> = ({ project, index, count, progress, onOpen }) => {
   const { tr } = useLanguage();
   const reduce = useReducedMotion();
+  // cards only stack on wide screens; elsewhere they simply follow each other
+  const stacks = useMediaQuery("(min-width: 1024px)");
   const from = (index + 0.35) / count;
   const scale = useTransform(progress, [from, 1], [1, reduce ? 1 : 1 - (count - 1 - index) * 0.045]);
   const dim = useTransform(progress, [from, Math.min(1, from + 0.3)], [1, index === count - 1 || reduce ? 1 : 0.72]);
@@ -60,7 +63,7 @@ const StackCard: React.FC<StackCardProps> = ({ project, index, count, progress, 
 
   return (
     <div className="lg:sticky lg:pb-[14vh]" style={{ top: `calc(4.25rem + ${index * 0.9}rem)` }}>
-      <motion.article style={{ scale, filter }} className="box origin-top shadow-[0_-8px_40px_-12px_rgb(1_4_9/0.25)] lg:flex lg:h-[clamp(29rem,calc(100vh-9.5rem),34rem)] lg:flex-col">
+      <motion.article style={stacks ? { scale, filter } : undefined} className="box origin-top lg:shadow-[0_-8px_40px_-12px_rgb(1_4_9/0.25)] lg:flex lg:h-[clamp(29rem,calc(100vh-9.5rem),34rem)] lg:flex-col">
         <div className="box-head">
           <span className="text-muted" aria-hidden="true"><RepoIcon size={17} /></span>
           <p className="min-w-0 truncate font-mono text-sm" dir="ltr">
@@ -80,10 +83,10 @@ const StackCard: React.FC<StackCardProps> = ({ project, index, count, progress, 
                 <li key={s} className="rounded-full bg-accent/10 px-3 py-0.5 text-sm font-medium text-accent">{s}</li>
               ))}
             </ul>
-            <div className="mt-auto flex flex-wrap gap-3 pt-7">
-              <button onClick={onOpen} aria-label={`${tr(ui.caseStudy)}: ${project.title}`} className="btn-fill">{tr(ui.caseStudy)}</button>
+            <div className="mt-auto flex flex-wrap gap-2.5 pt-7 sm:gap-3">
+              <button onClick={onOpen} aria-label={`${tr(ui.caseStudy)}: ${project.title}`} className="btn-fill whitespace-nowrap max-sm:flex-1 max-sm:px-3">{tr(ui.caseStudy)}</button>
               {project.demo && (
-                <a href={project.demo} target="_blank" rel="noopener noreferrer" aria-label={`${tr(ui.live)}: ${project.title}`} className="btn-line">
+                <a href={project.demo} target="_blank" rel="noopener noreferrer" aria-label={`${tr(ui.live)}: ${project.title}`} className="btn-line whitespace-nowrap max-sm:flex-1 max-sm:px-3">
                   {tr(ui.live)} <LinkExternalIcon size={16} />
                 </a>
               )}
@@ -98,7 +101,7 @@ const StackCard: React.FC<StackCardProps> = ({ project, index, count, progress, 
                   loading="lazy"
                   width={1200}
                   height={750}
-                  className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                  className="h-full w-full object-cover object-top max-lg:aspect-[8/5] max-lg:h-auto transition-transform duration-700 ease-out group-hover:scale-105"
                 />
               </button>
             ) : (
@@ -146,14 +149,18 @@ const Projects: React.FC = () => {
         ))}
       </div>
 
-      <Reveal className="box mt-14 p-6 sm:p-9 lg:mt-0">
+      <Reveal className="box mt-8 p-6 sm:p-9 lg:mt-0">
         <RegistrationFlow />
       </Reveal>
 
-      <h3 className="mb-5 mt-20 text-2xl">{tr(ui.more)}</h3>
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <h3 className="mb-5 mt-14 text-2xl sm:mt-20">{tr(ui.more)}</h3>
+      {/* a swipeable row on phones, a grid from sm */}
+      <ul
+        data-row
+        className="grid gap-4 max-sm:-mx-[var(--gutter)] max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:gap-3 max-sm:overflow-x-auto max-sm:overflow-y-hidden max-sm:overscroll-x-contain max-sm:scroll-px-[var(--gutter)] max-sm:px-[var(--gutter)] max-sm:pb-2 max-sm:[scrollbar-width:none] sm:grid-cols-2 lg:grid-cols-3"
+      >
         {rest.map((p, i) => (
-          <li key={p.id}>
+          <li key={p.id} className="max-sm:w-[82%] max-sm:shrink-0 max-sm:snap-start">
             <Reveal delay={(i % 3) * 0.08} className="h-full">
               <button
                 onClick={() => setOpenId(p.id)}
@@ -175,7 +182,7 @@ const Projects: React.FC = () => {
         ))}
       </ul>
 
-      <Reveal className="mt-20">
+      <Reveal className="mt-14 sm:mt-20">
         <GitHubActivity />
       </Reveal>
 

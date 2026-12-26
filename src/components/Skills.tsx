@@ -67,11 +67,11 @@ const Skills: React.FC = () => {
         </motion.div>
       </Reveal>
 
-      <h3 className="mb-5 mt-20 text-2xl">{tr(ui.certifications)}</h3>
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <h3 className="mb-5 mt-14 text-2xl sm:mt-20">{tr(ui.certifications)}</h3>
+      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 max-sm:gap-0 max-sm:divide-y max-sm:divide-line max-sm:rounded max-sm:border max-sm:border-line max-sm:bg-surface">
         {certifications.map((c, i) => (
           <li key={c.en}>
-            <Reveal delay={(i % 3) * 0.08} className="box flex h-full items-start gap-3.5 p-5">
+            <Reveal delay={(i % 3) * 0.08} className="flex h-full items-start gap-3.5 p-4 sm:box sm:p-5">
               <span className="mt-0.5 text-warm" aria-hidden="true"><TrophyIcon size={20} /></span>
               <span className="font-medium">{tr(c)}</span>
             </Reveal>

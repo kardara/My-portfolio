@@ -75,7 +75,7 @@ const About: React.FC = () => {
         <div className="box-head font-mono" dir="ltr">
           <BookIcon size={16} /> README.md
         </div>
-        <div className="px-5 py-10 sm:px-12 sm:py-16">
+        <div className="px-5 py-8 sm:px-12 sm:py-16">
           <ScrollText
             text={tr(ui.lead)}
             className="max-w-5xl text-3xl font-extrabold leading-tight tracking-tight text-heading [font-stretch:112%] rtl:leading-normal rtl:tracking-normal sm:text-5xl sm:leading-[1.12]"
@@ -84,15 +84,15 @@ const About: React.FC = () => {
         </div>
       </Reveal>
 
-      <div className="mb-5 mt-20 flex flex-wrap items-baseline justify-between gap-x-6">
+      <div className="mb-5 mt-14 flex sm:mt-20 flex-wrap items-baseline justify-between gap-x-6">
         <h3 className="text-2xl">{tr(ui.now)}</h3>
         <p className="text-sm text-muted">
           {tr(ui.updated)} {tr(nowUpdated)}
         </p>
       </div>
-      <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 max-sm:gap-0 max-sm:divide-y max-sm:divide-line max-sm:rounded max-sm:border max-sm:border-line max-sm:bg-surface">
         {nowItems.map((item, i) => (
-          <Reveal key={item.label.en} delay={i * 0.08} className="box p-5">
+          <Reveal key={item.label.en} delay={i * 0.08} className="p-4 sm:box sm:p-5">
             <dt className="flex items-center gap-2.5 font-semibold text-heading">
               <span className="h-3 w-3 rounded-full bg-success" aria-hidden="true" />
               {tr(item.label)}
@@ -102,7 +102,7 @@ const About: React.FC = () => {
         ))}
       </dl>
 
-      <div className="mt-20 grid gap-x-10 gap-y-14 lg:grid-cols-2">
+      <div className="mt-14 grid sm:mt-20 gap-x-10 gap-y-12 lg:grid-cols-2">
         <Reveal>
           <h3 className="mb-5 text-2xl">{tr(ui.languages)}</h3>
           <ul className="box divide-y divide-line">

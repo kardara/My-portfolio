@@ -316,7 +316,7 @@ const CommandPalette: React.FC = () => {
     .filter(({ items }) => items.length > 0);
 
   return (
-    <Modal open={open} onClose={close} label="Command palette" className="mt-[12vh] w-[min(36rem,calc(100vw-2rem))]">
+    <Modal open={open} onClose={close} label="Command palette" className="mt-3 w-[min(36rem,calc(100vw-1.5rem))] sm:mt-[12vh]">
             {/* Output history */}
             {output.length > 0 && (
               <div className="px-4 pt-3 font-mono text-xs space-y-0.5 max-h-36 overflow-y-auto" dir="ltr">
@@ -343,12 +343,12 @@ const CommandPalette: React.FC = () => {
                 spellCheck={false}
                 autoComplete="off"
                 aria-label={tr(ui.placeholder)}
-                className="flex-1 bg-transparent outline-none font-mono text-sm text-heading placeholder:text-muted"
+                className="min-w-0 flex-1 bg-transparent outline-none font-mono text-base text-heading placeholder:text-muted"
               />
             </div>
 
             {/* Commands */}
-            <div ref={listRef} className="max-h-[46vh] overflow-y-auto p-2" role="listbox">
+            <div ref={listRef} className="max-h-[46dvh] overflow-y-auto overscroll-contain p-2" role="listbox">
               {groups.length === 0 && (
                 <p className="font-mono text-xs text-muted px-3 py-6 text-center">{tr(ui.empty)}</p>
               )}
@@ -375,14 +375,14 @@ const CommandPalette: React.FC = () => {
                           <span className="absolute inset-0 bg-accent/10" />
                         )}
                         <span
-                          className={`relative font-mono text-xs min-w-[7.5rem] ${
+                          className={`relative font-mono text-xs min-w-[7.5rem] max-sm:hidden ${
                             isActive ? "text-accent" : "text-muted"
                           }`}
                           dir="ltr"
                         >
                           {c.cmd}
                         </span>
-                        <span className="relative text-sm text-ink truncate">{tr(c.label)}</span>
+                        <span className="relative text-ink truncate sm:text-sm">{tr(c.label)}</span>
                         {isActive && (
                           <CornerDownLeft size={14} className="relative ms-auto text-accent shrink-0" />
                         )}
@@ -393,7 +393,7 @@ const CommandPalette: React.FC = () => {
               ))}
             </div>
 
-            <div className="flex items-center gap-2 px-4 py-2 border-t border-line font-mono text-xs text-muted">
+            <div className="flex items-center gap-2 px-4 py-2 border-t [@media(hover:none)]:hidden border-line font-mono text-xs text-muted">
               <kbd className="border border-line px-1">↑↓</kbd>
               <kbd className="border border-line px-1">↵</kbd>
               <span>{tr(ui.hint)}</span>
