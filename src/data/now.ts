@@ -10,12 +10,10 @@ export const nowUpdated: Localized = {
 export type NowItem = {
   label: Localized;
   text: Localized;
-  icon: "build" | "teach" | "learn" | "ship" | "study";
 };
 
 export const nowItems: NowItem[] = [
   {
-    icon: "study",
     label: { en: "Studying", fr: "J'étudie", ar: "أدرس" },
     text: {
       en: "MSIT at Carnegie Mellon University Africa, specializing in AI & machine learning.",
@@ -24,8 +22,7 @@ export const nowItems: NowItem[] = [
     },
   },
   {
-    icon: "build",
-    label: { en: "Building", fr: "Je construis", ar: "أبني" },
+      label: { en: "Building", fr: "Je construis", ar: "أبني" },
     text: {
       en: "University information systems at AUCA, as a software developer.",
       fr: "Les systèmes d'information de l'AUCA, en tant que développeur logiciel.",
@@ -33,7 +30,6 @@ export const nowItems: NowItem[] = [
     },
   },
   {
-    icon: "learn",
     label: { en: "Sharpening", fr: "J'approfondis", ar: "أطوّر" },
     text: {
       en: "Advanced Java, concurrency and system design with The Gym × MaibornWolff.",
@@ -42,7 +38,6 @@ export const nowItems: NowItem[] = [
     },
   },
   {
-    icon: "ship",
     label: { en: "Shipping", fr: "Je livre", ar: "أُطلق" },
     text: {
       en: "Websites for businesses back home in Chad.",

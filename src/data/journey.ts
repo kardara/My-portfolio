@@ -9,7 +9,6 @@ export type Milestone = {
   title: Localized;
   org: string;
   description: Localized;
-  tags?: Localized[];
   current?: boolean;
 };
 
@@ -62,10 +61,6 @@ export const milestones: Milestone[] = [
       fr: "Secrétaire général de Beri Bour Rwanda, où j'ai aidé à organiser la Journée culturelle Beri Bour. Trésorier d'AC-DEV Sec-Rwanda. En 2025, organisateur principal de la fête de l'indépendance du Tchad, secrétaire général et porte-parole de la Commission électorale indépendante de l'AEESTR, puis conseiller de l'association.",
       ar: "أمين عام بيري بور رواندا، حيث ساهمت في تنظيم اليوم الثقافي السنوي لبيري بور. أمين صندوق AC-DEV فرع رواندا. في 2025، المنظم الرئيسي لاحتفال عيد استقلال تشاد، وأمين عام اللجنة الانتخابية المستقلة لجمعية AEESTR والناطق باسمها، ثم مستشار للجمعية.",
     },
-    tags: [
-      { en: "Leadership", fr: "Leadership", ar: "القيادة" },
-      { en: "Event organizing", fr: "Organisation d'événements", ar: "تنظيم الفعاليات" },
-    ],
   },
   {
     period: "Sep 2025 – Apr 2026",
@@ -78,10 +73,6 @@ export const milestones: Milestone[] = [
       fr: "Animation de séances pratiques sur React, les servlets Java, Spring Boot, JPA et les API REST, accompagnement des projets front-end et back-end des étudiants, et appui aux devoirs, examens et corrections.",
       ar: "إدارة حصص عملية حول React وJava Servlets وSpring Boot وJPA وواجهات REST، ومساعدة الطلاب في مشاريع الواجهة والخادم، ودعم الواجبات والامتحانات والتصحيح.",
     },
-    tags: [
-      { en: "Teaching", fr: "Enseignement", ar: "التدريس" },
-      { en: "Spring Boot", fr: "Spring Boot", ar: "Spring Boot" },
-    ],
   },
   {
     period: "Nov 2025 – Aug 2026",
@@ -94,10 +85,6 @@ export const milestones: Milestone[] = [
       fr: "Direction du développement logiciel et des choix techniques. Conception et développement d'applications full-stack en Java, Spring Boot, React, Next.js et PostgreSQL, dont CleanEX, qui offre un travail régulier à 18 veuves.",
       ar: "قيادة تطوير البرمجيات والقرارات التقنية. تصميم وبناء تطبيقات متكاملة بـ Java وSpring Boot وReact وNext.js وPostgreSQL، منها CleanEX الذي يوفر عملاً منتظماً لـ 18 أرملة.",
     },
-    tags: [
-      { en: "Architecture", fr: "Architecture", ar: "البنية" },
-      { en: "Team lead", fr: "Chef d'équipe", ar: "قيادة الفريق" },
-    ],
   },
   {
     period: "Feb 2026 – now",
@@ -110,10 +97,6 @@ export const milestones: Milestone[] = [
       fr: "Formation back-end avancée : Java, POO, Spring Boot, PostgreSQL, multithreading et concurrence, algorithmique, conception de systèmes et code propre.",
       ar: "تدريب متقدم على تطوير الخوادم: Java والبرمجة الكائنية وSpring Boot وPostgreSQL وتعدد الخيوط والتزامن والخوارزميات وتصميم الأنظمة والشيفرة النظيفة.",
     },
-    tags: [
-      { en: "System design", fr: "Conception de systèmes", ar: "تصميم الأنظمة" },
-      { en: "Concurrency", fr: "Concurrence", ar: "التزامن" },
-    ],
     current: true,
   },
   {
@@ -127,7 +110,6 @@ export const milestones: Milestone[] = [
       fr: "Accompagnement des membres débutants pendant les entraînements : bonne technique, régularité et environnement bienveillant.",
       ar: "مرافقة الأعضاء المبتدئين خلال التدريبات لتعلم التقنية الصحيحة والحفاظ على عادات منتظمة في بيئة داعمة.",
     },
-    tags: [{ en: "Mentoring", fr: "Mentorat", ar: "الإرشاد" }],
   },
   {
     period: "2026 – now",
@@ -140,10 +122,6 @@ export const milestones: Milestone[] = [
       fr: "Développement et maintenance des systèmes d'information de l'université : services Spring Boot et PostgreSQL, front-ends React et Next.js, API REST et déploiement, en lien direct avec les parties prenantes.",
       ar: "بناء أنظمة معلومات الجامعة وصيانتها: خدمات Spring Boot وPostgreSQL، وواجهات React وNext.js، وواجهات REST، والنشر، بالعمل المباشر مع أصحاب المصلحة على المتطلبات.",
     },
-    tags: [
-      { en: "Full-stack", fr: "Full-stack", ar: "تطوير متكامل" },
-      { en: "Spring Boot", fr: "Spring Boot", ar: "Spring Boot" },
-    ],
     current: true,
   },
   {
@@ -157,16 +135,11 @@ export const milestones: Milestone[] = [
       fr: "Master of Science in Information Technology (MSIT) à CMU-Africa, à Kigali, spécialisation intelligence artificielle et apprentissage automatique.",
       ar: "ماجستير العلوم في تقنية المعلومات (MSIT) في جامعة كارنيغي ميلون أفريقيا بكيغالي، بتخصص الذكاء الاصطناعي وتعلم الآلة.",
     },
-    tags: [
-      { en: "AI", fr: "IA", ar: "الذكاء الاصطناعي" },
-      { en: "Machine learning", fr: "Apprentissage automatique", ar: "تعلم الآلة" },
-    ],
     current: true,
   },
 ];
 
-export const kindLabels: Record<"all" | MilestoneKind, Localized> = {
-  all: { en: "Everything", fr: "Tout", ar: "الكل" },
+export const kindLabels: Record<MilestoneKind, Localized> = {
   work: { en: "Work", fr: "Travail", ar: "العمل" },
   education: { en: "Education", fr: "Études", ar: "الدراسة" },
   community: { en: "Community", fr: "Communauté", ar: "المجتمع" },

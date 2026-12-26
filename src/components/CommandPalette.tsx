@@ -1,11 +1,11 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { CornerDownLeft } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
 import { useLanguage, type Language, type Localized } from "../contexts/LanguageContext";
 import { profile } from "../data/profile";
 import { projects } from "../data/projects";
-import { openCvViewer } from "../lib/events";
+import { openContact, openCvViewer } from "../lib/events";
+import Modal from "./ui/Modal";
 
 type Group = "navigate" | "projects" | "actions" | "settings" | "fun";
 
@@ -130,7 +130,7 @@ const CommandPalette: React.FC = () => {
         keywords: "contact form",
         run: () => {
           close();
-          window.dispatchEvent(new Event("open-contact-modal"));
+          openContact();
         },
       },
       {
@@ -203,7 +203,7 @@ const CommandPalette: React.FC = () => {
           "abdoulaye zakaria djerou (kardara)",
           "├─ software developer @ auca",
           "├─ msit student (ai/ml) @ cmu-africa",
-          "├─ from n'djamena 🇹🇩 → kigali 🇷🇼",
+          "├─ from n'djamena → kigali",
           "└─ speaks: en · fr · ar",
         ],
       },
@@ -216,7 +216,7 @@ const CommandPalette: React.FC = () => {
         run: () => {
           window.setTimeout(() => {
             close();
-            window.dispatchEvent(new Event("open-contact-modal"));
+            openContact();
           }, 900);
           return ["[sudo] password for recruiter: ********", "✓ permission granted. opening a channel…"];
         },
@@ -275,14 +275,8 @@ const CommandPalette: React.FC = () => {
 
   useEffect(() => {
     if (!open) return;
-    const previous = document.activeElement as HTMLElement | null;
-    document.body.style.overflow = "hidden";
     const id = window.setTimeout(() => inputRef.current?.focus(), 30);
-    return () => {
-      window.clearTimeout(id);
-      document.body.style.overflow = "";
-      previous?.focus?.();
-    };
+    return () => window.clearTimeout(id);
   }, [open]);
 
   useEffect(() => setActive(0), [query]);
@@ -326,62 +320,24 @@ const CommandPalette: React.FC = () => {
     .filter(({ items }) => items.length > 0);
 
   return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          className="fixed inset-0 z-[120] flex items-start justify-center px-4 pt-[12vh]"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.15 }}
-        >
-          <button
-            aria-label="Close"
-            className="absolute inset-0 bg-black/55 backdrop-blur-sm cursor-default"
-            onClick={close}
-          />
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Command palette"
-            initial={{ opacity: 0, y: -16, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.98 }}
-            transition={{ type: "spring", stiffness: 420, damping: 32 }}
-            className="relative w-full max-w-xl overflow-hidden border border-line bg-surface shadow-2xl"
-          >
-            {/* Title bar */}
-            <div className="flex items-center gap-2 px-4 py-2.5 border-b border-line bg-panel">
-              <span className="w-3 h-3 rounded-full bg-[#ff5f56]" />
-              <span className="w-3 h-3 rounded-full bg-[#ffbd2e]" />
-              <span className="w-3 h-3 rounded-full bg-[#27c93f]" />
-              <span className="terminal-title text-xs dev-muted ms-2" dir="ltr">
-                kardara@portfolio: ~
-              </span>
-              <kbd className="ms-auto terminal-title text-[10px] dev-muted border border-line px-1.5 py-0.5">
-                esc
-              </kbd>
-            </div>
-
+    <Modal open={open} onClose={close} label="Command palette" className="mt-[12vh] w-[min(36rem,calc(100vw-2rem))]">
             {/* Output history */}
             {output.length > 0 && (
-              <div className="px-4 pt-3 terminal-title text-xs space-y-0.5 max-h-36 overflow-y-auto" dir="ltr">
+              <div className="px-4 pt-3 font-mono text-xs space-y-0.5 max-h-36 overflow-y-auto" dir="ltr">
                 {output.map((line, i) => (
-                  <motion.div
+                  <div
                     key={`${i}-${line}`}
-                    initial={{ opacity: 0, x: -6 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    className={line.startsWith("$") ? "dev-muted" : "text-secondary"}
+                    className={line.startsWith("$") ? "text-muted" : "text-accent"}
                   >
                     {line}
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             )}
 
             {/* Prompt */}
             <div className="flex items-center gap-2 px-4 py-3 border-b border-line">
-              <span className="terminal-title text-sm text-secondary">$</span>
+              <span className="font-mono text-sm text-accent">$</span>
               <input
                 ref={inputRef}
                 value={query}
@@ -391,18 +347,18 @@ const CommandPalette: React.FC = () => {
                 spellCheck={false}
                 autoComplete="off"
                 aria-label={tr(ui.placeholder)}
-                className="flex-1 bg-transparent outline-none terminal-title text-sm dev-heading placeholder:text-muted"
+                className="flex-1 bg-transparent outline-none font-mono text-sm text-heading placeholder:text-muted"
               />
             </div>
 
             {/* Commands */}
             <div ref={listRef} className="max-h-[46vh] overflow-y-auto p-2" role="listbox">
               {groups.length === 0 && (
-                <p className="terminal-title text-xs dev-muted px-3 py-6 text-center">{tr(ui.empty)}</p>
+                <p className="font-mono text-xs text-muted px-3 py-6 text-center">{tr(ui.empty)}</p>
               )}
               {groups.map(({ g, items }) => (
                 <div key={g} className="mb-1">
-                  <p className="px-3 pt-2 pb-1 text-[10px] uppercase tracking-[0.14em] dev-muted terminal-title">
+                  <p className="px-3 pt-2 pb-1 text-xs text-muted font-mono">
                     {tr(groupLabels[g])}
                   </p>
                   {items.map((c) => {
@@ -417,26 +373,22 @@ const CommandPalette: React.FC = () => {
                         aria-selected={isActive}
                         onMouseMove={() => setActive(i)}
                         onClick={() => run(c)}
-                        className="relative w-full flex items-center gap-3 px-3 py-2 text-start"
+                        className="relative w-full flex items-center gap-3 px-3 min-h-[2.75rem] py-2 text-start"
                       >
                         {isActive && (
-                          <motion.span
-                            layoutId="palette-active"
-                            className="absolute inset-0 bg-primary/10 border border-primary/30"
-                            transition={{ type: "spring", stiffness: 500, damping: 38 }}
-                          />
+                          <span className="absolute inset-0 bg-accent/10" />
                         )}
                         <span
-                          className={`relative terminal-title text-xs min-w-[7.5rem] ${
-                            isActive ? "text-primary" : "dev-muted"
+                          className={`relative font-mono text-xs min-w-[7.5rem] ${
+                            isActive ? "text-accent" : "text-muted"
                           }`}
                           dir="ltr"
                         >
                           {c.cmd}
                         </span>
-                        <span className="relative text-sm dev-text truncate">{tr(c.label)}</span>
+                        <span className="relative text-sm text-ink truncate">{tr(c.label)}</span>
                         {isActive && (
-                          <CornerDownLeft size={14} className="relative ms-auto text-primary shrink-0" />
+                          <CornerDownLeft size={14} className="relative ms-auto text-accent shrink-0" />
                         )}
                       </button>
                     );
@@ -445,15 +397,12 @@ const CommandPalette: React.FC = () => {
               ))}
             </div>
 
-            <div className="flex items-center gap-2 px-4 py-2 border-t border-line terminal-title text-[10px] dev-muted">
+            <div className="flex items-center gap-2 px-4 py-2 border-t border-line font-mono text-xs text-muted">
               <kbd className="border border-line px-1">↑↓</kbd>
               <kbd className="border border-line px-1">↵</kbd>
               <span>{tr(ui.hint)}</span>
             </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    </Modal>
   );
 };
 

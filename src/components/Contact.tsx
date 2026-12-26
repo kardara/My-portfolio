@@ -1,334 +1,129 @@
-import React from "react";
-import { motion } from "framer-motion";
-import { useInView } from "react-intersection-observer";
-import {
-  Mail,
-  Phone,
-  MapPin,
-  CalendarPlus,
-  Clock3,
-  MessageSquare,
-  Linkedin,
-  Github,
-  MessageCircle as WhatsApp,
-  ArrowRight,
-  Zap,
-} from "lucide-react";
-import { useLanguage } from "../contexts/LanguageContext";
+import React, { useState } from "react";
+import { useLanguage, type Localized } from "../contexts/LanguageContext";
+import { profile } from "../data/profile";
 import SectionHeading from "./ui/SectionHeading";
-import { openContactModal } from "../lib/events";
+
+const ui = {
+  title: { en: "Get in touch", fr: "Me contacter", ar: "تواصل معي" },
+  subtitle: {
+    en: "Tell me about a role, a project or an idea. I usually reply within a day.",
+    fr: "Parlez-moi d'un poste, d'un projet ou d'une idée. Je réponds généralement sous 24 h.",
+    ar: "حدثني عن وظيفة أو مشروع أو فكرة. عادةً أرد خلال يوم.",
+  },
+  name: { en: "Name", fr: "Nom", ar: "الاسم" },
+  email: { en: "Email", fr: "E-mail", ar: "البريد الإلكتروني" },
+  subject: { en: "Subject", fr: "Sujet", ar: "الموضوع" },
+  message: { en: "Message", fr: "Message", ar: "الرسالة" },
+  send: { en: "Send message", fr: "Envoyer le message", ar: "إرسال الرسالة" },
+  sending: { en: "Sending…", fr: "Envoi…", ar: "جارٍ الإرسال…" },
+  sent: { en: "Message sent. I'll get back to you soon.", fr: "Message envoyé. Je vous réponds bientôt.", ar: "تم إرسال الرسالة. سأرد عليك قريباً." },
+  error: {
+    en: "Your message wasn't sent. Try again, or email me at",
+    fr: "Votre message n'a pas été envoyé. Réessayez ou écrivez-moi à",
+    ar: "لم تُرسل رسالتك. حاول مجدداً أو راسلني على",
+  },
+  phone: { en: "Phone", fr: "Téléphone", ar: "الهاتف" },
+  whatsapp: { en: "Start a chat", fr: "Démarrer une discussion", ar: "ابدأ محادثة" },
+  meeting: { en: "Meeting", fr: "Rendez-vous", ar: "اجتماع" },
+  calendar: { en: "Book on Google Calendar", fr: "Réserver sur Google Agenda", ar: "احجز عبر تقويم Google" },
+  hours: { en: "Weekdays, 09:00 to 18:00 (CAT)", fr: "En semaine, de 9 h à 18 h (CAT)", ar: "أيام الأسبوع، 09:00 إلى 18:00 (CAT)" },
+} satisfies Record<string, Localized>;
+
+const empty = { name: "", email: "", subject: "", message: "" };
 
 const Contact: React.FC = () => {
-  const { t } = useLanguage();
-  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.08 });
+  const { tr } = useLanguage();
+  const [form, setForm] = useState(empty);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
-  const googleCalendarLink =
-    "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Scheduling%20Meeting%20with%20Abdoulaye%20Zakaria&details=Hi%20Abdoulaye%2C%20I%20would%20like%20to%20schedule%20a%20meeting%20with%20you%20if%20you%20are%20available.&location=Google%20Meet&add=azdjerou@gmail.com";
+  const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
+    if (status !== "sending") setStatus("idle");
+  };
 
-  const contactInfo = [
-    {
-      icon: Mail,
-      label: t("contact.email"),
-      value: "azdjerou@gmail.com",
-      href: "mailto:azdjerou@gmail.com",
-      gradient: "from-[#e95420] to-[#dc2626]",
-      glow: "rgba(233,84,32,0.15)",
-    },
-    {
-      icon: WhatsApp,
-      label: t("contact.whatsapp"),
-      value: t("contact.whatsappValue"),
-      href: "https://wa.me/250791375009?text=Hello%20Abdoulaye%2C%20I%20got%20your%20contact%20from%20your%20website",
-      gradient: "from-[#3fb950] to-[#15803d]",
-      glow: "rgba(63,185,80,0.15)",
-    },
-    {
-      icon: Phone,
-      label: t("contact.phone"),
-      value: "+250 791 375 009",
-      href: "tel:+250791375009",
-      gradient: "from-[#58a6ff] to-[#0284c7]",
-      glow: "rgba(88,166,255,0.15)",
-    },
-    {
-      icon: MapPin,
-      label: t("contact.location"),
-      value: t("contact.locationValue"),
-      href: "https://www.google.com/maps/place/Kigali,+Rwanda/",
-      gradient: "from-[#f59e0b] to-[#e95420]",
-      glow: "rgba(245,158,11,0.15)",
-    },
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setStatus("sending");
+    try {
+      const res = await fetch("https://formspree.io/f/mzzgjpzr", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(form),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      setForm(empty);
+      setStatus("sent");
+    } catch (error) {
+      console.error("Contact submission failed:", error);
+      setStatus("error");
+    }
+  };
+
+  const channels: { label: string; text: string; href: string; ltr?: boolean }[] = [
+    { label: tr(ui.email), text: profile.email, href: `mailto:${profile.email}`, ltr: true },
+    { label: "WhatsApp", text: tr(ui.whatsapp), href: profile.whatsapp },
+    { label: tr(ui.phone), text: profile.phone, href: `tel:${profile.phone.replace(/\s/g, "")}`, ltr: true },
+    { label: tr(ui.meeting), text: tr(ui.calendar), href: profile.calendar },
+    { label: "LinkedIn", text: "Abdoulaye Zakaria Djerou", href: profile.linkedin, ltr: true },
+    { label: "GitHub", text: profile.handle, href: profile.github, ltr: true },
   ];
 
-  const socialLinks = [
-    {
-      icon: Linkedin,
-      label: "LinkedIn",
-      href: "https://www.linkedin.com/in/abdoulaye-zakaria-djerou-022613327",
-      color: "#58a6ff",
-    },
-    {
-      icon: Github,
-      label: "GitHub",
-      href: "https://github.com/kardara",
-      color: "var(--dev-heading)",
-    },
-    {
-      icon: Mail,
-      label: "Email",
-      href: "mailto:azdjerou@gmail.com",
-      color: "#e95420",
-    },
-  ];
-
-  const actions = [
-    {
-      icon: MessageSquare,
-      label: t("header.quickContact"),
-      description: t("contact.quickDesc"),
-      onClick: openContactModal,
-      style: "ghost",
-    },
-    {
-      icon: CalendarPlus,
-      label: t("contact.scheduleGoogle"),
-      description: t("contact.scheduleDesc"),
-      href: googleCalendarLink,
-      style: "green",
-    },
-    {
-      icon: Mail,
-      label: t("contact.sendEmailDirect"),
-      description: t("contact.emailDesc"),
-      href: "mailto:azdjerou@gmail.com?subject=Portfolio%20Inquiry",
-      style: "accent",
-    },
-  ];
+  const input = (name: "name" | "email" | "subject", type = "text", autoComplete?: string) => (
+    <div>
+      <label htmlFor={`contact-${name}`} className="mb-1.5 block font-semibold text-heading">{tr(ui[name])}</label>
+      <input id={`contact-${name}`} name={name} type={type} value={form[name]} onChange={onChange} required autoComplete={autoComplete} className="field" />
+    </div>
+  );
 
   return (
-    <section id="contact" className="py-20 sm:py-28">
-      <div className="container mx-auto px-4 sm:px-6 max-w-6xl">
+    <section id="contact" className="section">
+      <SectionHeading title={tr(ui.title)}>{tr(ui.subtitle)}</SectionHeading>
 
-        <div ref={ref}>
-          <SectionHeading
-            command="./connect.sh --open"
-            title={t("contact.title")}
-            subtitle={
-              <>
-                <span className="block text-primary font-semibold mb-2">{t("contact.subtitle")}</span>
-                {t("contact.description")}
-              </>
-            }
-          />
-        </div>
-
-        <div className="grid lg:grid-cols-2 gap-8 sm:gap-10">
-
-          {/* ── Left: Contact info ── */}
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.75, delay: 0.15 }}
-            className="space-y-6"
-          >
-            <h3 className="text-xl font-bold dev-heading">
-              {t("contact.infoTitle")}
-            </h3>
-
-            {/* Info cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {contactInfo.map((info, index) => (
-                <motion.a
-                  key={index}
-                  href={info.href}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={inView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
-                  className="shell-panel group flex items-start gap-4 p-4 overflow-hidden relative transition-all duration-250"
-                >
-                  {/* Glow */}
-                  <div
-                    className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                    style={{
-                      background: `radial-gradient(circle at 0% 0%, ${info.glow}, transparent 70%)`,
-                    }}
-                  />
-                  {/* Icon */}
-                  <div
-                    className={`relative z-10 w-10 h-10 flex items-center justify-center flex-shrink-0 bg-gradient-to-br ${info.gradient} shadow`}
-                  >
-                    <info.icon size={18} className="text-white" />
-                  </div>
-                  {/* Text */}
-                  <div className="relative z-10 min-w-0">
-                    <p className="text-xs dev-muted font-medium mb-0.5">{info.label}</p>
-                    <p className="dev-text font-semibold text-sm break-words leading-tight">
-                      {info.value}
-                    </p>
-                  </div>
-                  <ArrowRight
-                    size={14}
-                    className="relative z-10 dev-muted group-hover:text-primary transition-colors ms-auto flex-shrink-0 mt-1 rtl:rotate-180"
-                  />
-                </motion.a>
-              ))}
-            </div>
-
-            {/* Social links */}
-            <div>
-              <h4 className="text-sm font-semibold dev-muted mb-3 terminal-title uppercase tracking-wider">
-                {t("contact.follow")}
-              </h4>
-              <div className="flex gap-3">
-                {socialLinks.map((s, i) => (
-                  <motion.a
-                    key={i}
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={inView ? { opacity: 1, scale: 1 } : {}}
-                    transition={{ duration: 0.4, delay: 0.6 + i * 0.08 }}
-                    className="w-11 h-11 shell-panel flex items-center justify-center dev-muted transition-all duration-250"
-                    style={{ "--link-color": s.color } as React.CSSProperties}
-                    onMouseEnter={(e) =>
-                      ((e.currentTarget as HTMLElement).style.color = s.color)
-                    }
-                    onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "")}
-                  >
-                    <s.icon size={18} />
-                  </motion.a>
-                ))}
-              </div>
-            </div>
-
-            {/* Availability badge */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: 0.75 }}
-              className="shell-panel p-4"
-            >
-              <div className="flex items-center gap-2 mb-3">
-                <div className="relative flex-shrink-0">
-                  <div
-                    className="w-2.5 h-2.5 rounded-full"
-                    style={{ background: "var(--color-secondary)" }}
-                  />
-                </div>
-                <p className="terminal-title text-xs dev-muted tracking-widest uppercase">
-                  {t("contact.availabilityTag")}
-                </p>
-              </div>
-              <div className="space-y-2">
-                <p className="dev-text text-sm flex items-center gap-2">
-                  <Clock3 size={14} className="text-primary flex-shrink-0" />
-                  {t("contact.weekdaysHours")}
-                </p>
-                <p className="dev-text text-sm flex items-center gap-2">
-                  <Zap size={14} className="text-secondary flex-shrink-0" />
-                  {t("contact.fastestResponse")}
-                </p>
-              </div>
-            </motion.div>
-          </motion.div>
-
-          {/* ── Right: Action panel ── */}
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.75, delay: 0.25 }}
-            className="shell-panel p-6 sm:p-8 flex flex-col gap-6"
-          >
-            {/* Terminal header */}
-            <div className="flex items-center gap-2 pb-5 border-b border-line">
-              <div className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
-              <div className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
-              <div className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
-              <span className="terminal-title text-xs dev-muted ms-2">
-                connect.sh
-              </span>
-            </div>
-
-            <div>
-              <h3 className="text-xl sm:text-2xl font-bold dev-heading mb-2">
-                {t("contact.connectTitle")}
-              </h3>
-              <p className="dev-muted text-sm leading-relaxed">
-                {t("contact.actionsDescription")}
-              </p>
-            </div>
-
-            {/* Action buttons */}
-            <div className="space-y-3 flex-1">
-              {actions.map((action, i) => {
-                const baseClass =
-                  "w-full flex items-center gap-4 px-5 py-4 font-semibold text-sm transition-all duration-250 group";
-
-                const styleMap: Record<string, string> = {
-                  ghost:
-                    "border border-line bg-panel dev-text hover:border-primary hover:text-primary",
-                  green:
-                    "bg-secondary text-[#0b1220] hover:opacity-90",
-                  accent:
-                    "bg-accent text-white hover:opacity-90",
-                };
-
-                const inner = (
-                  <>
-                    <div
-                      className="w-9 h-9 flex items-center justify-center flex-shrink-0"
-                      style={{
-                        background:
-                          action.style === "ghost"
-                            ? "rgba(88,166,255,0.1)"
-                            : "rgba(255,255,255,0.15)",
-                      }}
-                    >
-                      <action.icon size={18} />
-                    </div>
-                    <div className="flex-1 text-start">
-                      <div className="font-semibold">{action.label}</div>
-                      <div
-                        className="text-xs mt-0.5 opacity-70"
-                      >
-                        {action.description}
-                      </div>
-                    </div>
-                    <ArrowRight
-                      size={16}
-                      className="opacity-60 group-hover:opacity-100 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1 transition-all duration-200"
-                    />
-                  </>
-                );
-
-                return action.onClick ? (
-                  <motion.button
-                    key={i}
-                    onClick={action.onClick}
-                    className={`${baseClass} ${styleMap[action.style]}`}
-                  >
-                    {inner}
-                  </motion.button>
-                ) : (
-                  <motion.a
-                    key={i}
-                    href={action.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`${baseClass} ${styleMap[action.style]}`}
-                  >
-                    {inner}
-                  </motion.a>
-                );
-              })}
-            </div>
-
-            {/* Bottom note */}
-            <p className="terminal-title text-xs dev-muted text-center border-t border-line pt-5">
-              $ response_time &lt; 24h &nbsp;·&nbsp; open_to_opportunities = true
+      <div className="grid gap-x-12 gap-y-16 lg:grid-cols-12">
+        <form onSubmit={submit} className="space-y-5 lg:col-span-7">
+          <div className="grid gap-5 sm:grid-cols-2">
+            {input("name", "text", "name")}
+            {input("email", "email", "email")}
+          </div>
+          {input("subject")}
+          <div>
+            <label htmlFor="contact-message" className="mb-1.5 block font-semibold text-heading">{tr(ui.message)}</label>
+            <textarea id="contact-message" name="message" value={form.message} onChange={onChange} required rows={6} className="field block resize-y" />
+          </div>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <button type="submit" disabled={status === "sending"} className="btn-fill disabled:opacity-60">
+              {tr(status === "sending" ? ui.sending : ui.send)}
+            </button>
+            <p role="status" className="font-medium text-heading">
+              {status === "sent" && tr(ui.sent)}
+              {status === "error" && (
+                <>
+                  {tr(ui.error)}{" "}
+                  <a href={`mailto:${profile.email}`} className="link" dir="ltr">{profile.email}</a>
+                </>
+              )}
             </p>
-          </motion.div>
+          </div>
+        </form>
+
+        <div className="lg:col-span-5">
+          <dl className="border-b border-line">
+            {channels.map((c) => (
+              <div key={c.label} className="grid grid-cols-[7rem_1fr] items-center gap-4 border-t border-line">
+                <dt className="text-base text-muted">{c.label}</dt>
+                <dd className="min-w-0">
+                  <a
+                    href={c.href}
+                    {...(c.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="block break-words py-3.5 font-semibold text-heading transition-colors duration-200 hover:text-accent"
+                  >
+                    <bdi dir={c.ltr ? "ltr" : undefined}>{c.text}</bdi>
+                  </a>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-5 text-base text-muted">{tr(ui.hours)}</p>
         </div>
       </div>
     </section>
